@@ -1,0 +1,336 @@
+/* Pure Swiss Clinical Brutalism Typography & Design Tokens (v8.0) */
+:root {
+  --font-display: 'Archivo', system-ui, sans-serif;
+  --font-sans: 'Archivo', system-ui, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.mq-theme button,
+.mq-theme input,
+.mq-theme select,
+.mq-theme textarea,
+.mq-theme .btn-primary,
+.mq-theme .btn-secondary,
+.mq-theme .btn-checkout {
+  border-radius: 0px;
+}
+
+.img-reveal {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.img-reveal.is-loaded {
+  opacity: 1;
+}
+
+html {
+  scroll-behavior: smooth;
+  overscroll-behavior-y: none;
+  scrollbar-gutter: stable;
+  background-color: #F5F2EB;
+  color: #1B1A17;
+}
+
+body {
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+  background-color: #F5F2EB;
+  color: #1B1A17;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1.font-serif, h2.font-serif, h3.font-serif {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.hero-em {
+  font-style: normal;
+}
+
+/* Accessible Focus Ring */
+*:focus-visible {
+  outline: 3px solid #1B1A17 !important;
+  outline-offset: 2px;
+}
+
+/* Option B Primary Storefront CTA: UV Yellow Fill + 1px Ink Border -> Inverts to Solid Ink on Hover */
+.btn-primary {
+  background-color: #F0C419;
+  color: #1B1A17;
+  border: 1px solid #1B1A17;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: background-color 90ms linear, color 90ms linear;
+}
+.btn-primary:hover {
+  background-color: #1B1A17;
+  color: #F5F2EB;
+}
+
+/* Secondary CTA: Hairline Outlined Invert */
+.btn-secondary {
+  background-color: transparent;
+  color: #1B1A17;
+  border: 1px solid #1B1A17;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: background-color 90ms linear, color 90ms linear;
+}
+.btn-secondary:hover {
+  background-color: #1B1A17;
+  color: #F5F2EB;
+}
+
+/* Checkout & Drawer CTA: Calm Clinical Invert */
+.btn-checkout {
+  background-color: #1B1A17;
+  color: #F5F2EB;
+  border: 1px solid #1B1A17;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: background-color 90ms linear, color 90ms linear;
+}
+.btn-checkout:hover {
+  background-color: #F5F2EB;
+  color: #1B1A17;
+}
+
+/* Subtle Architectural Lift on Interactive Cards */
+.hard-hover {
+  transition: transform 140ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 140ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.hard-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 2px 2px 0 #1B1A17;
+}
+.hard-hover:active {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Smooth Staggered Vessel Reveal */
+@keyframes stamp {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.stamp {
+  animation: stamp 700ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+/* Clean Seven Ledger: UV Yellow Highlighter Sweep Behind Excluded Word + 1px Strike */
+.ledger-row {
+  transition: background-color 110ms linear;
+}
+.ledger-row:hover,
+.ledger-row.is-active {
+  background-color: #EAE5D9;
+}
+.strike {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+.strike::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -2px -5px;
+  background: #F0C419;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ledger-row:hover .strike::before,
+.ledger-row.is-active .strike::before {
+  transform: scaleX(1);
+}
+.strike::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 54%;
+  height: 1px;
+  width: 100%;
+  background: #1B1A17;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms;
+}
+.ledger-row:hover .strike::after,
+.ledger-row.is-active .strike::after {
+  transform: scaleX(1);
+}
+
+/* Slow Architectural Exclusions Ticker (Pauses on Hover) */
+@keyframes marq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marq 90s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Bag Count Tick */
+@keyframes tick {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.bag-tick {
+  display: inline-block;
+  animation: tick 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Subtle UV Yellow Highlight Pulse When Jumping to a Monograph Row */
+@keyframes monographPulse {
+  0% {
+    box-shadow: inset 4px 0 0 0 #F0C419;
+    background-color: #EAE5D9;
+  }
+  70% {
+    box-shadow: inset 4px 0 0 0 #F0C419;
+    background-color: #EAE5D9;
+  }
+  100% {
+    box-shadow: inset 4px 0 0 0 transparent;
+  }
+}
+.row-pulse {
+  animation: monographPulse 1200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F2EB;
+}
+::-webkit-scrollbar-thumb {
+  background: #CFC9BC;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1B1A17;
+}
+
+/* Drawer & Sticky Bar Transitions */
+.drawer-backdrop {
+  transition: opacity 180ms ease;
+}
+.drawer-panel {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sticky-cro-bar {
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+/* Smooth Damped Top Chrome: Tucks the 32px Announcement Bar Away Without Slamming */
+.top-chrome {
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+.top-chrome.is-compact {
+  transform: translateY(-32px);
+}
+
+/* Brutalist Real-Time Sync Loaders (Zero Visual Footprint When Idle) */
+@keyframes syncSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+.sync-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #CFC9BC;
+  overflow: hidden;
+}
+.sync-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: #1B1A17;
+  animation: syncSweep 900ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes syncPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+.sync-dots {
+  display: inline-block;
+  letter-spacing: 0.15em;
+  animation: syncPulse 700ms ease-in-out infinite;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Prevent iOS Safari Auto-Zoom on Form Inputs */
+@media (max-width: 640px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Short-Viewport Laptop Fallback for Sticky PDP Buy Box */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .pdp-buybox {
+    max-height: calc(100vh - 56px);
+    overflow-y: auto;
+  }
+}
+@media (pointer: coarse) { .btn-primary, .btn-secondary, .btn-checkout { min-height: 44px; } }
+button, a, [role="button"], input, select, summary { touch-action: manipulation; }
+
+/* Native View Transitions (Anchored Header + 140ms Clinical Cross-Fade) */
+#site-top-chrome {
+  view-transition-name: site-chrome;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 140ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
