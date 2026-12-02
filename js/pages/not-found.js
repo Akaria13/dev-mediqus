@@ -25,12 +25,12 @@ function renderNotFoundView() {
 
     <section class="border-b border-ink bg-parchment">
       <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 lg:min-h-[540px]">
-        <div class="p-6 sm:p-10 lg:p-16 border-b lg:border-b-0 lg:border-r border-ink flex flex-col justify-between">
+        <div class="p-4 xs:p-5 sm:p-8 lg:p-16 border-b lg:border-b-0 lg:border-r border-ink flex flex-col justify-between">
           <div>
             <div class="font-mono text-xs tracking-[0.16em] text-amberpharma font-semibold mb-4">
               ERROR 404 · PAGE NOT FOUND
             </div>
-            <h1 class="font-serif text-5xl sm:text-6xl leading-[1.02] text-ink mb-5">
+            <h1 class="font-serif mq-h1-404 leading-[1.02] text-ink mb-5">
               We can’t find that page.
             </h1>
             <p class="text-sm sm:text-base text-graphite leading-relaxed max-w-md mb-6">

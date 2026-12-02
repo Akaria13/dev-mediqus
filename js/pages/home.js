@@ -17,13 +17,13 @@ function renderHomeView() {
     <!-- SECTION: Split Hero (Locked to 50/50 Header Grid Axis) -->
     <section class="border-b-2 border-ink">
       <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2">
-        <!-- Left Editorial Copy -->
-        <div class="p-6 sm:p-10 lg:p-24 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-ink">
+        <!-- Copy & Thumb-Zone CTA (order-2 on mobile below bottles; left column on lg: desktop) -->
+        <div class="order-2 lg:order-1 p-4 xs:p-5 sm:p-8 lg:p-16 xl:p-20 flex flex-col justify-between lg:border-r lg:border-ink">
           <div>
             <div class="inline-block font-mono text-xs tracking-[0.16em] text-graphite border border-hairline px-2.5 py-1 mb-8">
               IN-VIVO TESTED · DERMATOLOGIST-TESTED · CLEAN SEVEN™
             </div>
-            <h1 class="font-serif text-5xl sm:text-6xl lg:text-[72px] leading-[1.01] text-ink mb-6">
+            <h1 class="font-serif mq-h1 text-ink mb-6">
               Clinical rigor.<br/>Weightless <span class="hero-em">sensory</span> pleasure.
             </h1>
             <p class="text-graphite text-base sm:text-lg leading-relaxed max-w-xl mb-10">
@@ -32,9 +32,9 @@ function renderHomeView() {
           </div>
 
           <div>
-            <div class="flex flex-col sm:flex-row gap-3 mb-6">
-              ${duoBtn('btn-primary px-6 py-4 text-xs font-semibold text-center', `SHOP THE DAILY DUO — ${fmtINR(duoPrice())}`)}
-              <button onclick="navigate('sunscreen')" class="btn-secondary px-6 py-4 text-xs font-medium text-center">
+            <div class="grid grid-cols-1 duo:grid-cols-2 gap-2.5 sm:gap-3 mb-4 sm:mb-6">
+              ${duoBtn('btn-primary px-5 min-h-[52px] text-xs font-semibold text-center flex items-center justify-center', `SHOP THE DAILY DUO — ${fmtINR(duoPrice())}`)}
+              <button onclick="navigate('sunscreen')" class="btn-secondary px-5 min-h-[48px] text-xs font-medium text-center flex items-center justify-center">
                 EXPLORE DAILY SHIELD
               </button>
             </div>
@@ -55,8 +55,8 @@ function renderHomeView() {
           </div>
         </div>
 
-        <!-- Right Minimalist Apothecary Visual (Sunscreen First / Clean 1px Frames) -->
-        <div class="bg-linen p-6 sm:p-10 lg:p-20 flex flex-col justify-between">
+        <!-- Mobile-First Visual Stage (order-1 above-the-fold on phones; right column on lg: desktop) -->
+        <div class="order-1 lg:order-2 bg-linen p-4 xs:p-5 sm:p-8 lg:p-16 xl:p-20 border-b lg:border-b-0 border-ink flex flex-col justify-between">
           <div class="flex items-center justify-between font-mono text-xs tracking-[0.14em] text-graphite border-b border-hairline pb-3 mb-8">
             <span>THE DAILY SYSTEM</span>
             <span>02 FORMULATIONS · ZERO CLUTTER</span>
@@ -141,9 +141,9 @@ function renderHomeView() {
           <span class="font-mono text-xs text-olive font-medium">${duoOffer().available ? 'PAIR BOTH · AUTOMATIC ₹199 DUO SAVINGS' : 'DUO SAVINGS RETURN WHEN BOTH ARE IN STOCK'}</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2">
+        <div class="grid grid-cols-1 md:grid-cols-2 mq-fold-split">
           ${[s, c].map((p, idx) => `
-            <article class="p-6 sm:p-10 lg:p-16 flex flex-col justify-between ${idx === 0 ? 'border-b lg:border-b-0 lg:border-r border-ink' : ''}">
+            <article class="p-6 sm:p-10 lg:p-16 flex flex-col justify-between ${idx === 0 ? 'border-b md:border-b-0 md:border-r border-ink' : ''}">
               <div>
                 <div class="flex items-center justify-between font-mono text-xs tracking-widest mb-5">
                   <span class="px-2.5 py-1 border border-ink bg-linen font-semibold">${p.stepTag}</span>

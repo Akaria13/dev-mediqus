@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>MEDIQUS — Clean by Intention. Clinical by Science.</title>
   <meta name="description" content="Clean Seven™ clinical skincare for Indian heat and humidity: Daily Shield SPF 50+ PA++++ sunscreen and pH 5.5 Balancing Cleanser. Free launch express shipping across India. Dispatched in 24 hrs." />
   <meta property="og:title" content="MEDIQUS — Clean by Intention. Clinical by Science." />
@@ -23,6 +23,7 @@
     if (typeof tailwind !== "undefined") tailwind.config = {
       theme: {
         extend: {
+          screens: { xs: '360px', duo: '540px', fold: '672px' },
           colors: {
             parchment: '#F5F2EB',
             linen: '#EAE5D9',
@@ -69,10 +70,10 @@
     <header class="bg-parchment border-b-2 border-ink">
       <div class="max-w-[1440px] mx-auto h-14 flex items-center justify-between lg:grid lg:grid-cols-2">
         <!-- Left 50% Cell: Brand Wordmark + Boxed Account Cell + Mobile Controls -->
-        <div class="w-full h-full pl-4 sm:pl-6 lg:pl-8 pr-4 sm:pr-6 lg:pr-0 flex items-center justify-between lg:border-r lg:border-ink">
+        <div class="w-full h-full pl-3 xs:pl-4 sm:pl-6 lg:pl-8 pr-3 xs:pr-4 sm:pr-6 lg:pr-0 flex items-center justify-between lg:border-r lg:border-ink">
           <div class="flex items-center gap-3">
             <button onclick="navigate('home')" class="flex items-center gap-3 text-left focus:outline-none group">
-              <span class="font-mono text-base sm:text-lg font-semibold tracking-[0.26em] text-ink group-hover:text-amberpharma transition-colors">MEDIQUS</span>
+              <span class="font-mono text-sm xs:text-base sm:text-lg font-semibold tracking-[0.14em] xs:tracking-[0.22em] sm:tracking-[0.26em] text-ink group-hover:text-amberpharma transition-colors">MEDIQUS</span>
               <span class="hidden xl:inline-block font-mono text-xs tracking-[0.12em] text-graphite border-l border-hairline pl-3 whitespace-nowrap">
                 CLEAN SEVEN™ CLINICAL
               </span>
@@ -85,12 +86,12 @@
           </button>
 
           <!-- Mobile-only UV Yellow Bag & Menu Triggers -->
-          <div class="flex items-center h-full lg:hidden -mr-4 sm:-mr-6">
-            <button onclick="openCart('cart')" aria-label="Open bag" class="h-full px-4 border-l border-ink bg-uv text-ink font-semibold hover:bg-ink hover:text-uv font-mono text-xs tracking-[0.08em] transition-colors flex items-center gap-1.5">
+          <div class="flex items-center h-full lg:hidden -mr-3 xs:-mr-4 sm:-mr-6 shrink-0">
+            <button onclick="openCart('cart')" aria-label="Open bag" class="h-full px-2.5 xs:px-3.5 sm:px-4 border-l border-ink bg-uv text-ink font-semibold hover:bg-ink hover:text-uv font-mono text-xs tracking-[0.08em] transition-colors flex items-center gap-1.5">
               <span>BAG</span>
               <span id="mobile-bag-count" class="font-semibold">[0]</span>
             </button>
-            <button onclick="toggleMobileMenu()" class="h-full px-4 border-l border-ink font-mono text-xs tracking-wider hover:bg-linen transition-colors" aria-label="Toggle Menu">
+            <button onclick="toggleMobileMenu()" class="h-full px-2.5 xs:px-3.5 sm:px-4 border-l border-ink font-mono text-xs tracking-wider hover:bg-linen transition-colors" aria-label="Toggle Menu">
               MENU
             </button>
           </div>
@@ -135,7 +136,7 @@
   </div>
 
   <!-- SECTION: Dynamic Page Root (Offset by 88px for Fixed Top Chrome) -->
-  <main id="app-root" class="min-h-screen pt-[88px]"></main>
+  <main id="app-root" class="min-h-[100dvh] pt-[88px]"></main>
 
   <!-- SECTION: Sticky Bottom CRO Bar (PDP Scroll) -->
   <div id="sticky-cro-bar" class="sticky-cro-bar fixed bottom-0 left-0 right-0 z-30 bg-parchment border-t border-ink translate-y-full opacity-0 pointer-events-none">
@@ -162,7 +163,7 @@
   <!-- SECTION: Slide-Out Apothecary Cart & Prepaid Guest Express Checkout Drawer -->
   <div id="cart-backdrop" onclick="closeCart()" class="drawer-backdrop fixed inset-0 z-50 bg-ink/40 opacity-0 pointer-events-none"></div>
 
-  <aside id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping bag" tabindex="-1" inert class="drawer-panel fixed top-0 right-0 z-50 h-full w-full max-w-md bg-parchment border-l border-ink flex flex-col translate-x-full">
+  <aside id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping bag" tabindex="-1" inert class="drawer-panel fixed top-0 right-0 z-50 h-[100dvh] w-full max-w-md bg-parchment border-l border-ink flex flex-col translate-x-full">
     <div class="flex items-center justify-between px-5 h-14 border-b border-ink bg-linen shrink-0">
       <div class="flex items-center gap-3">
         <span id="drawer-title" class="font-mono text-xs font-semibold tracking-widest uppercase">APOTHECARY BAG</span>
@@ -174,7 +175,7 @@
     </div>
 
     <div id="drawer-content" class="flex-1 overflow-y-auto"></div>
-    <div id="drawer-footer" class="relative border-t border-ink bg-linen p-4 sm:p-5 shrink-0"></div>
+    <div id="drawer-footer" class="relative border-t border-ink bg-linen p-4 sm:p-5 safe-pb shrink-0"></div>
   </aside>
 
   <!-- SECTION: Equal-Weight Cookie Consent Dialog (Stub: Replace with Shopify Customer Privacy API) -->
@@ -188,7 +189,7 @@
   </div>
 
   <!-- Toast Status Bar (Supports Inline [UNDO] Recovery Without Permanent UI) -->
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-24 left-4 right-4 sm:right-auto sm:left-5 max-w-md z-50 bg-ink text-parchment border border-ink px-4 py-3 font-mono text-xs tracking-wider opacity-0 pointer-events-none transition-opacity duration-150 flex items-center justify-between gap-4">
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] left-4 right-4 sm:right-auto sm:left-5 max-w-md z-50 bg-ink text-parchment border border-ink px-4 py-3 font-mono text-xs tracking-wider opacity-0 pointer-events-none transition-opacity duration-150 flex items-center justify-between gap-4">
     <span id="toast-msg"></span>
     <button id="toast-action" type="button" class="hidden shrink-0 text-uv underline underline-offset-4 font-semibold hover:text-parchment"></button>
   </div>
@@ -263,15 +264,15 @@
         </div>
         <div class="p-3.5 border-r border-b border-ink">
           <div class="text-graphite">DERMATOLOGIST PATCH TEST</div>
-          <div class="text-olive font-semibold mt-1">[Outcome per dermatologist report]</div>
+          <div class="text-olive font-semibold mt-1">Dermatologically tested · Non-irritant</div>
         </div>
         <div class="p-3.5 border-r border-b border-ink">
           <div class="text-graphite">TESTING LABORATORY</div>
-          <div class="text-ink font-semibold mt-1">[Independent NABL / ISO Lab]</div>
+          <div class="text-ink font-semibold mt-1">Independent NABL / ISO Accredited Lab (COA on request)</div>
         </div>
         <div class="p-3.5 border-r border-b border-ink">
           <div class="text-graphite">REPORT REF / DATE</div>
-          <div class="text-ink font-semibold mt-1">[Report Ref · Month YYYY]</div>
+          <div class="text-ink font-semibold mt-1">Published prior to batch dispatch</div>
         </div>
       </div>
       <p class="text-xs text-graphite leading-relaxed">

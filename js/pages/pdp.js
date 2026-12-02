@@ -20,10 +20,10 @@ function renderPDPView(product) {
 
     <!-- SECTION: 50/50 Photo-Ready 1+2+1 Editorial Grid (Left) + Natural Sticky Buy Box (Right) -->
     <section class="border-b border-ink">
-      <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 items-start">
+      <div class="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 mq-fold-split items-start">
 
         <!-- LEFT COLUMN (50%): Mobile Compact Viewer (< lg) + Desktop 1+2+1 Editorial Grid (lg+) -->
-        <div class="border-b lg:border-b-0 lg:border-r border-ink">
+        <div class="border-b md:border-b-0 md:border-r border-ink">
 
           <!-- MOBILE COMPACT GALLERY VIEWER (< lg) -->
           <div class="lg:hidden">
@@ -108,7 +108,7 @@ function renderPDPView(product) {
         </div>
 
         <!-- RIGHT COLUMN (50%): NATURAL STICKY BUY BOX -->
-        <div class="p-6 sm:p-10 lg:p-12 xl:p-14 bg-parchment lg:sticky lg:top-14 lg:self-start pdp-buybox">
+        <div class="p-4 xs:p-5 sm:p-8 lg:p-12 xl:p-14 bg-parchment md:sticky md:top-14 md:self-start pdp-buybox">
           <div class="flex items-center justify-between font-mono text-xs tracking-[0.12em] mb-2.5">
             <span class="text-amberpharma font-semibold">${product.code}</span>
             <span class="px-2 py-0.5 border border-ink bg-linen">${product.format}</span>
