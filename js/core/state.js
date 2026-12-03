@@ -7,6 +7,10 @@ const state = {
   mobileSlide: 0,
   openAccordion: 0,
   openFaq: -1,
+  decodeIdx: 0,
+  decodeFlipped: false,
+  decodedSet: {},
+  skinTone: 'IV',
   cart: [],
   drawerOpen: false,
   drawerMode: 'cart', // 'cart' | 'checkout' | 'receipt'

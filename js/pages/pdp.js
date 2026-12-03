@@ -117,13 +117,11 @@ function renderPDPView(product) {
           <h1 class="font-serif text-4xl sm:text-5xl leading-[1.05] text-ink mb-1.5">${product.name}</h1>
           <p class="text-sm text-graphite mb-4">${product.subtitle}</p>
 
-          <!-- Verified Clinical Authority Badges + ASCI Lab Report Summary Trigger -->
-          <div class="flex flex-wrap items-center gap-2 mb-5">
-            ${product.authorityBadges.map(badge => `
-              <span class="font-mono text-xs tracking-wider px-2.5 py-1 border border-olive text-olive bg-parchment font-semibold">${badge}</span>
-            `).join('')}
-            <button type="button" onclick="openLabModal()" class="font-mono text-xs tracking-wider px-2.5 py-1 border border-ink text-ink hover:bg-linen transition-colors">
-              VIEW LAB REPORT SUMMARY →
+          <!-- De-Boxed Clinical Verification Line (Zero Box-on-Box Monotony) -->
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs mb-4">
+            <span class="text-olive font-semibold">${product.authorityBadges.join(' · ').replace(/\[✓\]\s*/g, '✓ ')}</span>
+            <button type="button" onclick="openLabModal()" class="text-ink underline underline-offset-4 hover:text-amberpharma transition-colors">
+              Lab Dossier →
             </button>
           </div>
 
@@ -131,7 +129,7 @@ function renderPDPView(product) {
           <div class="flex flex-wrap items-baseline gap-3 pb-4 mb-4 border-b border-hairline font-mono">
             <span class="text-3xl font-semibold text-ink">₹${product.price.toLocaleString('en-IN')}</span>
             <span class="text-base text-graphite line-through">MRP ₹${product.mrp.toLocaleString('en-IN')}</span>
-            <span class="text-xs px-2 py-0.5 border border-olive text-olive font-semibold">SAVE ₹${product.saveAmt} · ${product.savePct}</span>
+            <span class="text-[11px] px-2.5 py-1 bg-ink text-parchment font-semibold tracking-wider">SAVE ₹${product.saveAmt} · ${product.savePct}</span>
             <span class="text-xs text-graphite w-full sm:w-auto sm:ml-auto">INCL. TAXES · ${product.unitPrice}</span>
           </div>
 
@@ -141,14 +139,14 @@ function renderPDPView(product) {
           ${pdpCTAs(product)}
 
           <!-- Quiet Logistical Reassurance Bar (Free Launch Shipping · Prepaid Only) -->
-          <div class="grid grid-cols-3 border border-hairline bg-linen/50 divide-x divide-hairline font-mono text-xs tracking-wider text-graphite text-center mb-5">
+          <div class="grid grid-cols-3 border-y border-hairline py-2.5 divide-x divide-hairline font-mono text-[11px] xs:text-xs text-graphite text-center mb-5">
             <div class="py-2 px-1.5">Free launch shipping</div>
             <div class="py-2 px-1.5">Dispatches in 24 hrs</div>
             <div class="py-2 px-1.5">Patch-tested</div>
           </div>
 
           <!-- Compact Pincode Delivery Estimator (IST 2 PM Cutoff) -->
-          <form onsubmit="checkPincode(event)" class="border border-ink p-3.5 mb-5">
+          <form onsubmit="checkPincode(event)" class="border border-hairline bg-linen/40 p-3.5 mb-5">
             <div class="flex items-center gap-2">
               <label for="pdp-pin" class="font-mono text-xs tracking-wider text-graphite shrink-0">DELIVERY:</label>
               <input id="pdp-pin" data-fmt="pin" inputmode="numeric" pattern="[1-9][0-9]{5}" autocomplete="postal-code" placeholder="Enter 6-digit pincode" value="${esc(pinValue)}" class="flex-1 min-w-0 px-3 py-2 bg-parchment border border-ink font-sans text-sm focus:bg-linen" />
@@ -157,19 +155,55 @@ function renderPDPView(product) {
             <p id="pin-result" aria-live="polite" class="${state.pincode ? 'mt-2.5' : ''} text-xs text-graphite leading-relaxed">${state.pincode ? pinResultHTML(state.pincode) : ''}</p>
           </form>
 
-          <div class="pt-5 border-t border-hairline">
+          ${product.id === 'sunscreen' ? `
+          <!-- Interactive Self-Reference Proof: Fitzpatrick III–V Indian Skin-Tone Zero-Cast Toggle -->
+          <div class="mb-5 pt-4 border-t border-hairline">
+            <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.12em] mb-2.5">
+              <span class="text-graphite">TESTED ON INDIAN SKIN TONES</span>
+              <span class="text-olive font-semibold">0% WHITE CAST</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mb-2.5">
+              ${[
+                { id: 'III', label: 'TYPE III', tone: 'Light–Medium', swatch: '#D9A782', note: 'Invisible satin-matte in 40 sec. Zero chalkiness around beard or eyebrows.' },
+                { id: 'IV', label: 'TYPE IV', tone: 'Olive–Wheat', swatch: '#B37A52', note: 'True 0% grey cast in direct sunlight & 38°C humidity. No pilling on reapplication.' },
+                { id: 'V', label: 'TYPE V', tone: 'Deep–Rich', swatch: '#7D4E32', note: 'Zero purple/ashy undertone under flash or daylight. Breathable natural finish.' }
+              ].map(t => `
+                <button type="button" onclick="setSkinTone('${t.id}')" class="p-2 text-left border transition-colors ${(state.skinTone || 'IV') === t.id ? 'border-ink bg-linen' : 'border-hairline bg-parchment hover:border-ink/50'}">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="w-3.5 h-3.5 inline-block border border-ink/40 shrink-0" style="background:${t.swatch}"></span>
+                    <span class="font-mono text-[11px] font-semibold text-ink">${t.label}</span>
+                  </div>
+                  <div class="font-mono text-[10px] text-graphite truncate">${t.tone}</div>
+                </button>
+              `).join('')}
+            </div>
+            <p class="text-xs text-ink/85 bg-linen/70 px-3 py-2 border-l-2 border-olive leading-relaxed">
+              ${({
+                III: 'Fitzpatrick III (Light–Medium): Invisible satin-matte in 40 sec. Zero chalkiness around eyebrows or facial hair.',
+                IV: 'Fitzpatrick IV (Olive–Wheat): True 0% grey cast in direct Indian sunlight & 38°C+ humidity. Zero pilling on reapplication.',
+                V: 'Fitzpatrick V (Deep–Rich): Zero purple or ashy undertone in daylight or flash. Breathable, non-greasy finish.'
+              })[state.skinTone || 'IV']}
+            </p>
+          </div>` : ''}
+
+          <div class="pt-4 border-t border-hairline">
           ${duoOffer().available ? `<!-- Smart 1-Click Complete Your Routine Daily Duo Cross-Sell -->
           <div class="border border-ink bg-linen p-4">
             <div class="flex items-center justify-between font-mono text-xs tracking-[0.12em] mb-1">
               <span class="text-amberpharma font-semibold">COMPLETE YOUR ROUTINE · SAVE ₹199 EXTRA</span>
               <span class="text-olive font-semibold">${fmtINR(duoPrice())}</span>
             </div>
-            <div class="text-sm font-semibold text-ink">
+            <div class="flex items-center gap-3.5 my-2.5">
+              <div class="w-12 h-14 bg-parchment border border-hairline shrink-0 flex items-center justify-center overflow-hidden">${other.id === "sunscreen" ? renderSunscreenSVG("h-12") : renderCleanserSVG("h-12")}</div>
+              <div>
+              <div class="text-sm font-semibold text-ink">
               Pair with ${other.shortName} (${other.format.split(' · ')[0].toLowerCase()})
             </div>
             <p class="text-xs text-graphite mt-1 mb-3.5 leading-relaxed">
               Add ${other.shortName} for <strong class="text-ink">₹${other.duoAddonPrice.toLocaleString('en-IN')}</strong> (instead of ₹${other.price.toLocaleString('en-IN')}). Unlocks The Daily Duo + 5% Refill Credit.
             </p>
+              </div>
+            </div>
             ${duoBtn('w-full btn-checkout py-3 text-xs font-semibold', `+ COMPLETE THE DAILY DUO — ${fmtINR(duoPrice())} TOTAL`)}
           </div>` : pdpDuoFallback(product, other)}
           </div>
@@ -372,3 +406,8 @@ function toggleFaq(idx) {
   if (el && p) el.innerHTML = renderFaqsHTML(p);
 }
 
+
+function setSkinTone(tone) {
+  state.skinTone = tone;
+  renderApp();
+}

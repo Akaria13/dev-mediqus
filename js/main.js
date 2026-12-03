@@ -37,6 +37,7 @@ function renderRoute(view, rawPath = '') {
     updateActiveNav();
     renderApp();
     handleScroll();
+    initRevealObserver();
   };
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (document.startViewTransition && !reduceMotion && state._booted) {
@@ -292,4 +293,23 @@ if (document.readyState === 'loading') {
   window.addEventListener('DOMContentLoaded', initStorefront);
 } else {
   initStorefront();
+}
+
+
+function initRevealObserver() {
+  const els = document.querySelectorAll('.mq-reveal');
+  if (!els.length) return;
+  if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    els.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(el => io.observe(el));
 }

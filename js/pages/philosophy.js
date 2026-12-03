@@ -11,16 +11,16 @@ function renderPhilosophyView() {
   };
 
   return `
-    <section class="border-b border-ink bg-linen">
+    <section class="border-b-2 border-ink bg-ink text-parchment">
       <div class="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 py-14 sm:py-20">
-        <div class="font-mono text-xs tracking-[0.16em] text-amberpharma mb-4">OUR PHILOSOPHY · THE CLEAN SEVEN™</div>
+        <div class="font-mono text-xs tracking-[0.16em] text-uv font-semibold mb-4">OUR PHILOSOPHY · THE CLEAN SEVEN™</div>
         <h1 class="font-serif text-4xl sm:text-6xl leading-[1.05] max-w-4xl mb-6">
           Clean does not mean natural.<br/>Clinical does not mean harsh.
         </h1>
         <p class="font-serif text-xl sm:text-2xl text-ink mb-6">
           Clean by intention. Clinical by science.
         </p>
-        <p class="text-graphite text-base sm:text-lg max-w-2xl leading-relaxed">
+        <p class="text-parchment/75 text-base sm:text-lg max-w-2xl leading-relaxed">
           What we leave out is just as intentional as what we put in. We never reject an ingredient simply because it is synthetic or unfamiliar—and we never include one simply because it is natural. Every molecule must earn its place through safety, skin compatibility, sensory elegance, and real-world performance in Indian climates.
         </p>
       </div>
