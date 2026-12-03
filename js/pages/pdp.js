@@ -28,32 +28,32 @@ function renderPDPView(product) {
           <!-- MOBILE COMPACT GALLERY VIEWER (< lg) -->
           <div class="lg:hidden">
             <div class="${activeFrame.bgClass} border-b border-ink" data-shopify-media-slot="${activeFrame.slot}">
-              <div class="px-4 py-3 border-b border-hairline flex items-center justify-between font-mono text-xs tracking-[0.12em] text-graphite">
-                <span class="text-ink font-semibold">${activeFrame.tag}</span>
-                <span>0${state.mobileSlide + 1} / 0${frames.length}</span>
+              <div class="px-4 py-2 border-b border-hairline flex items-center justify-between font-mono text-[11px] tracking-[0.12em] text-graphite">
+                <span class="text-ink font-semibold truncate pr-2">${activeFrame.tag}</span>
+                <span class="shrink-0">0${state.mobileSlide + 1} / 0${frames.length}</span>
               </div>
 
-              <div ontouchstart="onGalleryTouchStart(event)" ontouchend="onGalleryTouchEnd(event)" class="relative min-h-[340px] px-4 py-6 flex items-center justify-center touch-pan-y">
-                <button onclick="setMobileSlide(${state.mobileSlide - 1})" aria-label="Previous Figure" class="absolute left-2 top-1/2 -translate-y-1/2 w-11 h-11 bg-parchment border border-ink font-mono text-xs flex items-center justify-center hover:bg-ink hover:text-parchment transition-colors">
+              <div ontouchstart="onGalleryTouchStart(event)" ontouchend="onGalleryTouchEnd(event)" class="pdp-mobile-stage relative px-4 py-2.5 flex items-center justify-center overflow-hidden touch-pan-y">
+                <button onclick="setMobileSlide(${state.mobileSlide - 1})" aria-label="Previous Figure" class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-parchment/95 border border-ink font-mono text-xs flex items-center justify-center hover:bg-ink hover:text-parchment transition-colors">
                   ←
                 </button>
-                <div class="w-full px-10">
+                <div class="w-full h-full px-10 flex items-center justify-center overflow-hidden">
                   ${activeFrame.content}
                 </div>
-                <button onclick="setMobileSlide(${state.mobileSlide + 1})" aria-label="Next Figure" class="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 bg-parchment border border-ink font-mono text-xs flex items-center justify-center hover:bg-ink hover:text-parchment transition-colors">
+                <button onclick="setMobileSlide(${state.mobileSlide + 1})" aria-label="Next Figure" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-parchment/95 border border-ink font-mono text-xs flex items-center justify-center hover:bg-ink hover:text-parchment transition-colors">
                   →
                 </button>
               </div>
 
-              <div class="px-4 py-2.5 border-t border-hairline bg-parchment font-mono text-xs tracking-wider text-graphite">
-                ${activeFrame.caption}
+              <div class="h-[46px] px-4 border-t border-hairline bg-parchment font-mono text-[11px] leading-snug tracking-wider text-graphite flex items-center overflow-hidden">
+                <span class="line-clamp-2">${activeFrame.caption}</span>
               </div>
             </div>
 
             <!-- 4-Column 0px Thumbnail Strip -->
-            <div class="grid grid-cols-4 divide-x divide-ink bg-parchment font-mono text-xs tracking-wider">
+            <div class="grid grid-cols-4 divide-x divide-ink bg-parchment font-mono text-[11px] tracking-wider">
               ${frames.map((f, i) => `
-                <button onclick="setMobileSlide(${i})" class="py-3 px-1.5 text-center transition-colors ${state.mobileSlide === i ? 'bg-ink text-parchment font-semibold' : 'bg-parchment text-graphite hover:bg-linen'}">
+                <button onclick="setMobileSlide(${i})" class="py-2.5 px-1 text-center transition-colors ${state.mobileSlide === i ? 'bg-ink text-parchment font-semibold' : 'bg-parchment text-graphite hover:bg-linen'}">
                   ${f.thumbLabel}
                 </button>
               `).join('')}
@@ -114,7 +114,7 @@ function renderPDPView(product) {
             <span class="px-2 py-0.5 border border-ink bg-linen">${product.format}</span>
           </div>
 
-          <h1 class="font-serif text-4xl sm:text-5xl leading-[1.05] text-ink mb-1.5">${product.name}</h1>
+          <h1 class="font-serif text-3xl xs:text-4xl sm:text-5xl leading-[1.05] text-ink mb-1">${product.name}</h1>
           <p class="text-sm text-graphite mb-4">${product.subtitle}</p>
 
           <!-- De-Boxed Clinical Verification Line (Zero Box-on-Box Monotony) -->
@@ -152,7 +152,7 @@ function renderPDPView(product) {
               <input id="pdp-pin" data-fmt="pin" inputmode="numeric" pattern="[1-9][0-9]{5}" autocomplete="postal-code" placeholder="Enter 6-digit pincode" value="${esc(pinValue)}" class="flex-1 min-w-0 px-3 py-2 bg-parchment border border-ink font-sans text-sm focus:bg-linen" />
               <button type="submit" class="btn-secondary px-4 py-2 text-xs shrink-0">CHECK</button>
             </div>
-            <p id="pin-result" aria-live="polite" class="${state.pincode ? 'mt-2.5' : ''} text-xs text-graphite leading-relaxed">${state.pincode ? pinResultHTML(state.pincode) : ''}</p>
+            <p id="pin-result" aria-live="polite" class="mt-2.5 min-h-[2.75rem] flex items-center text-xs text-graphite leading-relaxed"><span>${state.pincode ? pinResultHTML(state.pincode) : 'Enter your 6-digit pincode for dispatch &amp; delivery dates.'}</span></p>
           </form>
 
           ${product.id === 'sunscreen' ? `

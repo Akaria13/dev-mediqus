@@ -453,9 +453,9 @@ function checkPincode(ev) {
   const out = document.getElementById('pin-result');
   const btn = ev.target.querySelector('button[type="submit"]');
   const pin = input.value.replace(/\D/g, '');
+  const pinSpan = out.querySelector('span') || out;
   if (!/^[1-9][0-9]{5}$/.test(pin)) {
-    out.classList.add('mt-2.5');
-    out.textContent = 'Enter a valid 6-digit pincode.';
+    pinSpan.textContent = 'Enter a valid 6-digit pincode.';
     return;
   }
 
@@ -476,8 +476,7 @@ function checkPincode(ev) {
       btn.disabled = false;
       btn.textContent = 'CHECK';
     }
-    out.classList.add('mt-2.5');
-    out.innerHTML = pinResultHTML(pin);
+    pinSpan.innerHTML = pinResultHTML(pin);
   }, SYNC_DELAY_MS);
 }
 

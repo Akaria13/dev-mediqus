@@ -11,6 +11,7 @@ function openCart(mode = 'cart') {
   drawer.inert = false;
   backdrop.classList.remove('opacity-0', 'pointer-events-none');
   drawer.classList.remove('translate-x-full');
+  document.documentElement.classList.add('drawer-open');
   document.body.style.overflow = 'hidden';
   renderDrawer();
   drawer.focus();
@@ -24,6 +25,7 @@ function closeCart() {
   INV_NOTICES = [];
   backdrop.classList.add('opacity-0', 'pointer-events-none');
   drawer.classList.add('translate-x-full');
+  document.documentElement.classList.remove('drawer-open');
   document.body.style.overflow = '';
   drawer.inert = true;
   if (state._returnFocus && state._returnFocus.focus) state._returnFocus.focus();
