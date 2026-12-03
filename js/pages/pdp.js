@@ -23,7 +23,7 @@ function renderPDPView(product) {
       <div class="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 mq-fold-split items-start">
 
         <!-- LEFT COLUMN (50%): Mobile Compact Viewer (< lg) + Desktop 1+2+1 Editorial Grid (lg+) -->
-        <div class="border-b md:border-b-0 md:border-r border-ink">
+        <div class="border-b md:border-b-0 md:border-r border-ink md:sticky md:top-14 md:self-start lg:static">
 
           <!-- MOBILE COMPACT GALLERY VIEWER (< lg) -->
           <div class="lg:hidden">
@@ -108,7 +108,7 @@ function renderPDPView(product) {
         </div>
 
         <!-- RIGHT COLUMN (50%): NATURAL STICKY BUY BOX -->
-        <div class="p-4 xs:p-5 sm:p-8 lg:p-12 xl:p-14 bg-parchment md:sticky md:top-14 md:self-start pdp-buybox">
+        <div class="p-4 xs:p-5 sm:p-8 lg:p-12 xl:p-14 bg-parchment lg:sticky lg:top-14 lg:self-start pdp-buybox">
           <div class="flex items-center justify-between font-mono text-xs tracking-[0.12em] mb-2.5">
             <span class="text-amberpharma font-semibold">${product.code}</span>
             <span class="px-2 py-0.5 border border-ink bg-linen">${product.format}</span>
@@ -130,7 +130,7 @@ function renderPDPView(product) {
             <span class="text-3xl font-semibold text-ink">₹${product.price.toLocaleString('en-IN')}</span>
             <span class="text-base text-graphite line-through">MRP ₹${product.mrp.toLocaleString('en-IN')}</span>
             <span class="text-[11px] px-2.5 py-1 bg-ink text-parchment font-semibold tracking-wider">SAVE ₹${product.saveAmt} · ${product.savePct}</span>
-            <span class="text-xs text-graphite w-full sm:w-auto sm:ml-auto">INCL. TAXES · ${product.unitPrice}</span>
+            <span class="text-xs text-graphite w-full sm:w-auto sm:ml-auto">INCL. TAXES · ${product.id === 'sunscreen' ? '~45–60 DAYS (~₹22/DAY)' : '~60–75 DAYS (~₹15/DAY)'}</span>
           </div>
 
           <p class="text-sm text-graphite leading-relaxed mb-5">${product.shortPitch}</p>
@@ -213,12 +213,12 @@ function renderPDPView(product) {
 
     <!-- SECTION A (PDP): MEDIK8-INSPIRED KEY ACTIVES ARCHITECTURE -->
     <section class="border-b border-ink bg-linen/60">
-      <div class="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 py-14 sm:py-16">
+      <div class="max-w-[1440px] mx-auto px-4 xs:px-5 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
           <div class="max-w-2xl">
             <div class="font-mono text-xs tracking-[0.16em] text-amberpharma font-semibold mb-2">KEY ACTIVES ARCHITECTURE</div>
             <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] leading-[1.06] text-ink mb-3">
-              What powers ${product.shortName}.
+              ${product.id === 'sunscreen' ? 'How SPF 50+ dries matte in 45 seconds—without silicones or drying alcohol.' : 'How pH 5.5 lifts photostable SPF in one wash—without stripping your barrier.'}
             </h2>
             <p class="text-sm sm:text-base text-graphite leading-relaxed">
               ${product.keyActivesIntro}
@@ -261,7 +261,7 @@ function renderPDPView(product) {
     <section class="border-b border-ink bg-parchment">
       <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2">
         <!-- Left: Sensory & Climate Spec Matrix -->
-        <div class="p-6 sm:p-10 lg:p-16 border-b lg:border-b-0 lg:border-r border-ink">
+        <div class="p-4 xs:p-5 sm:p-8 lg:p-16 border-b lg:border-b-0 lg:border-r border-ink">
           <div class="font-mono text-xs tracking-[0.16em] text-amberpharma mb-2">FORMULATION TELEMETRY</div>
           <h2 class="font-serif text-3xl sm:text-4xl mb-6">Sensory &amp; Climate Profile</h2>
           <p class="text-sm text-graphite leading-relaxed mb-6">${product.description}</p>
@@ -277,7 +277,7 @@ function renderPDPView(product) {
         </div>
 
         <!-- Right: Technical Accordions -->
-        <div class="p-6 sm:p-10 lg:p-16 bg-linen/40">
+        <div class="p-4 xs:p-5 sm:p-8 lg:p-16 bg-linen/40">
           <div class="font-mono text-xs tracking-[0.16em] text-amberpharma mb-2">TECHNICAL SPECIFICATION</div>
           <h2 class="font-serif text-3xl sm:text-4xl mb-6">Architecture, Testing &amp; Dosage</h2>
 
@@ -290,7 +290,7 @@ function renderPDPView(product) {
 
     <!-- SECTION C (PDP): Clinical & Skin-Profile Verification Ledger -->
     <section class="border-b border-ink bg-linen">
-      <div class="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 py-14 sm:py-16">
+      <div class="max-w-[1440px] mx-auto px-4 xs:px-5 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <div class="font-mono text-xs tracking-[0.16em] text-olive font-semibold mb-2">CLINICAL &amp; WEAR-TEST LOGS</div>
@@ -341,7 +341,7 @@ function renderPDPView(product) {
     <!-- SECTION D (PDP): Product FAQs Accordion -->
     <section class="border-b border-ink bg-parchment">
       <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
-        <div class="lg:col-span-4 p-6 sm:p-10 lg:p-16 border-b lg:border-b-0 lg:border-r border-ink">
+        <div class="lg:col-span-4 p-4 xs:p-5 sm:p-8 lg:p-16 border-b lg:border-b-0 lg:border-r border-ink">
           <div class="font-mono text-xs tracking-[0.16em] text-amberpharma mb-2">FREQUENTLY ASKED</div>
           <h2 class="font-serif text-3xl sm:text-4xl mb-4">Questions about ${product.shortName}</h2>
           <p class="text-sm text-graphite leading-relaxed">
@@ -349,7 +349,7 @@ function renderPDPView(product) {
           </p>
         </div>
 
-        <div class="lg:col-span-8 p-6 sm:p-10 lg:p-16">
+        <div class="lg:col-span-8 p-4 xs:p-5 sm:p-8 lg:p-16">
           <div id="pdp-faqs" class="border-t border-hairline">
             ${renderFaqsHTML(product)}
           </div>

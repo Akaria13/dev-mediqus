@@ -414,53 +414,57 @@ button, a, [role="button"], input, select, summary { touch-action: manipulation;
   box-shadow: 1px 1px 0 #F7F5F0;
 }
 
-/* Clean Seven™ Auto-Scanning Clinical Lab Sheet (0-Click Scroll Cascade) */
+/* Clean Seven™ Exclusion Ledger with Iconic Yellow Scratch-Out (.strike) */
 .lab-scan-sheet {
   box-shadow: 5px 5px 0 #F0C419;
 }
-.scan-row {
-  opacity: 0.35;
-  transform: translateX(-4px);
-  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 220ms cubic-bezier(0.16, 1, 0.3, 1), background-color 110ms linear;
+.ledger-row {
+  transition: background-color 110ms linear;
 }
-.scan-row .scan-stamp {
-  opacity: 0;
-  transform: scale(0.86);
-  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+.ledger-row:hover,
+.ledger-row:focus-visible {
+  background-color: #EDEAE2;
 }
-.lab-scan-sheet.is-scanned .scan-row {
-  opacity: 1;
-  transform: translateX(0);
+.ledger-row .strike {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
 }
-.lab-scan-sheet.is-scanned .scan-row .scan-stamp {
-  opacity: 1;
-  transform: scale(1);
+.ledger-row .strike::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -2px -5px;
+  background: #F0C419;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.lab-scan-sheet.is-scanned .scan-row:nth-child(1),
-.lab-scan-sheet.is-scanned .scan-row:nth-child(1) .scan-stamp { transition-delay: 60ms; }
-.lab-scan-sheet.is-scanned .scan-row:nth-child(2),
-.lab-scan-sheet.is-scanned .scan-row:nth-child(2) .scan-stamp { transition-delay: 160ms; }
-.lab-scan-sheet.is-scanned .scan-row:nth-child(3),
-.lab-scan-sheet.is-scanned .scan-row:nth-child(3) .scan-stamp { transition-delay: 260ms; }
-.lab-scan-sheet.is-scanned .scan-row:nth-child(4),
-.lab-scan-sheet.is-scanned .scan-row:nth-child(4) .scan-stamp { transition-delay: 360ms; }
-.lab-scan-sheet.is-scanned .scan-row:nth-child(5),
-.lab-scan-sheet.is-scanned .scan-row:nth-child(5) .scan-stamp { transition-delay: 460ms; }
-.lab-scan-sheet.is-scanned .scan-row:nth-child(6),
-.lab-scan-sheet.is-scanned .scan-row:nth-child(6) .scan-stamp { transition-delay: 560ms; }
-.lab-scan-sheet.is-scanned .scan-row:nth-child(7),
-.lab-scan-sheet.is-scanned .scan-row:nth-child(7) .scan-stamp { transition-delay: 660ms; }
-.lab-scan-status {
-  opacity: 0.4;
-  transition: opacity 220ms ease 740ms;
+.ledger-row .strike::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 54%;
+  height: 1.5px;
+  width: 100%;
+  background: #141413;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms;
 }
-.lab-scan-sheet.is-scanned .lab-scan-status {
-  opacity: 1;
+.ledger-row:hover .strike::before,
+.ledger-row:focus-visible .strike::before,
+.ledger-row.is-struck .strike::before {
+  transform: scaleX(1);
+}
+.ledger-row:hover .strike::after,
+.ledger-row:focus-visible .strike::after,
+.ledger-row.is-struck .strike::after {
+  transform: scaleX(1);
 }
 @media (prefers-reduced-motion: reduce) {
-  .scan-row, .scan-row .scan-stamp, .lab-scan-status {
-    opacity: 1 !important;
-    transform: none !important;
+  .ledger-row .strike::before,
+  .ledger-row .strike::after {
     transition: none !important;
   }
 }

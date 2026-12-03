@@ -306,7 +306,13 @@ function initRevealObserver() {
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        e.target.classList.add('is-visible'); if (e.target.classList.contains('lab-scan-sheet')) e.target.classList.add('is-scanned');
+        e.target.classList.add('is-visible'); if (e.target.classList.contains('lab-scan-sheet')) {
+          const rows = e.target.querySelectorAll('[data-strike-row]');
+          rows.forEach((row, i) => {
+            setTimeout(() => row.classList.add('is-struck'), i * 140);
+            setTimeout(() => row.classList.remove('is-struck'), i * 140 + 520);
+          });
+        }
         io.unobserve(e.target);
       }
     });
