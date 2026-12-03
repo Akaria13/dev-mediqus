@@ -222,14 +222,16 @@ function renderDrawer() {
         <span>${state.busy.cartSync ? '<span class="sync-dots">···</span>' : `₹${totals.grandTotal.toLocaleString('en-IN')}`}</span>
       </div>
       <button onclick="setDrawerMode('checkout')" ${state.busy.cartSync ? 'disabled' : ''} class="w-full btn-checkout py-3.5 text-xs font-semibold">
-        ${state.busy.cartSync ? 'UPDATING BAG...' : 'GUEST EXPRESS CHECKOUT →'}
+        ${state.busy.cartSync ? 'UPDATING BAG...' : 'CHECKOUT →'}
       </button>
-      <div class="mt-2.5 text-center font-mono text-xs text-graphite">
-        NO LOGIN REQUIRED · UPI &amp; CARDS · 14-DAY RETURNS
+      <div class="mt-2.5 text-center font-mono text-[11px] text-graphite">
+        ${state.user.loggedIn
+          ? `Signed in (+91 ${esc(fmtPhone(state.user.phone))})${totals.creditApplied > 0 ? ` · ₹${totals.creditApplied} Credit applied` : ''} · UPI &amp; Cards`
+          : 'No password needed · Free express shipping · UPI &amp; Cards'}
       </div>
     `;
   } else if (state.drawerMode === 'checkout') {
-    titleEl.textContent = 'GUEST EXPRESS CHECKOUT';
+    titleEl.textContent = state.user.loggedIn ? 'EXPRESS CHECKOUT' : 'CHECKOUT';
     badgeEl.textContent = 'STEP 02/02';
 
     contentEl.innerHTML = `
@@ -238,7 +240,7 @@ function renderDrawer() {
           <button type="button" onclick="setDrawerMode('cart')" class="font-mono text-xs text-graphite hover:text-ink">
             ← BACK TO BAG
           </button>
-          <span class="font-mono text-xs text-olive">NO PASSWORD REQUIRED</span>
+          <span class="font-mono text-xs text-olive">${state.user.loggedIn ? 'SIGNED IN · 1-TAP' : 'NO PASSWORD NEEDED'}</span>
         </div>
 
         <!-- Compact Order & Credit Summary (Always Visible Even on Direct Express Checkout) -->
@@ -260,11 +262,19 @@ function renderDrawer() {
           </div>
         </div>
 
+        ${state.user.loggedIn ? `
+        <div class="px-3.5 py-2.5 border border-olive/40 bg-linen/50 flex items-center justify-between font-mono text-xs">
+          <span class="text-graphite">VERIFIED MOBILE</span>
+          <span class="text-ink font-semibold">+91 ${esc(fmtPhone(state.user.phone))} ✓</span>
+          <input type="hidden" id="chk-contact" value="${esc(state.user.phone)}" />
+        </div>
+        ` : `
         <div>
           <label class="block font-mono text-xs tracking-widest text-graphite mb-1">MOBILE NUMBER (TRACKING &amp; REFILL CREDIT) *</label>
           <input required type="tel" inputmode="tel" autocomplete="tel-national" title="10-digit Indian mobile number" id="chk-contact" data-fmt="phone" value="${esc(fmtPhone(state.checkoutForm.contact))}" placeholder="98765 43210"
             class="w-full px-3.5 py-3 bg-parchment border border-ink font-sans text-sm focus:outline-none focus:bg-linen" />
         </div>
+        `}
 
         <div>
           <label class="block font-mono text-xs tracking-widest text-graphite mb-1">FULL NAME *</label>

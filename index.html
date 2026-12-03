@@ -230,10 +230,10 @@
     </form>
   </div>
 
-  <!-- Preview-only inventory simulator (visible only while DEMO_MODE = true; kept below z-30 sticky bar & z-50 drawer) -->
-  <div id="inv-sim" class="hidden fixed left-3 bottom-3 sm:left-auto sm:right-3 sm:bottom-24 z-20 font-mono text-xs">
-    <details class="bg-ink/90 text-parchment border border-ink">
-      <summary class="px-2.5 py-1.5 sm:px-3 sm:py-2 cursor-pointer text-[11px] sm:text-xs"><span class="sm:hidden">DEV</span><span class="hidden sm:inline">INVENTORY SIMULATOR</span></summary>
+  <!-- Preview-only inventory simulator (visible only while DEMO_MODE = true; docked quietly below footer — never overlaps viewport) -->
+  <div id="inv-sim" class="hidden bg-linen border-t border-hairline px-4 sm:px-6 lg:px-8 py-3 font-mono text-xs">
+    <details class="max-w-[1440px] mx-auto bg-ink text-parchment border border-ink w-fit">
+      <summary class="px-3 py-2 cursor-pointer text-[11px] sm:text-xs">DEV · INVENTORY SIMULATOR</summary>
       <div class="p-3 space-y-2 w-60">
         <label class="flex items-center justify-between gap-2">Daily Shield <input id="inv-sun" type="number" min="0" onchange="setStock('sunscreen', this.value)" class="w-20 px-2 py-1 bg-parchment text-ink" /></label>
         <label class="flex items-center justify-between gap-2">Cleanser <input id="inv-cln" type="number" min="0" onchange="setStock('cleanser', this.value)" class="w-20 px-2 py-1 bg-parchment text-ink" /></label>
