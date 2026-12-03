@@ -2,9 +2,6 @@
 function renderHomeView() {
   const s = PRODUCTS.sunscreen;
   const c = PRODUCTS.cleanser;
-  const dIdx = state.decodeIdx || 0;
-  const activeDecode = CLEAN_SEVEN_ITEMS[dIdx] || CLEAN_SEVEN_ITEMS[0];
-  const decodedCount = Object.keys(state.decodedSet || {}).length;
 
   const tickerStrip = `
     <span class="px-5">NO SILICONES</span><span aria-hidden="true">■</span>
@@ -229,86 +226,71 @@ function renderHomeView() {
       </div>
     </section>
 
-    <!-- SECTION 5: INTERACTIVE "TAP TO DECODE" CLEAN SEVEN™ DECK (Dark Obsidian #141413) -->
+    <!-- SECTION 5: ALL-7-UP-FRONT CLINICAL LAB SCAN LEDGER (Dark Obsidian #141413 + Auto-Scan Dossier Sheet) -->
     <section class="border-b-2 border-ink bg-ink text-parchment">
       <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center">
-        <div class="lg:col-span-5 p-5 sm:p-8 lg:p-16 border-b lg:border-b-0 lg:border-r border-parchment/15">
-          <div class="font-mono text-xs tracking-[0.16em] text-uv font-semibold mb-3">THE CLEAN SEVEN™ STANDARD</div>
-          <h2 class="font-serif mq-h2 text-parchment mb-4">
-            Decode what we leave out.
-          </h2>
-          <p class="text-sm sm:text-base text-parchment/75 leading-relaxed mb-6">
-            Tap any card to see why legacy brands still use these 7 shortcut ingredients—and the clinical architecture MEDIQUS uses instead.
-          </p>
-
-          <!-- Interactive 01-07 Pill Selector -->
-          <div class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Clean Seven Exclusions">
-            ${CLEAN_SEVEN_ITEMS.map((item, i) => `
-              <button
-                type="button"
-                onclick="selectDecodeCard(${i})"
-                class="font-mono text-xs px-3 py-2 border transition-colors ${i === dIdx ? 'bg-uv text-ink border-uv font-semibold' : (state.decodedSet && state.decodedSet[item.num] ? 'border-parchment/60 text-parchment bg-parchment/10' : 'border-parchment/25 text-parchment/65 hover:border-parchment')}"
-              >
-                ${item.num}
-              </button>
-            `).join('')}
+        <div class="lg:col-span-5 p-5 sm:p-8 lg:p-16 border-b lg:border-b-0 lg:border-r border-parchment/15 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs tracking-[0.16em] text-uv font-semibold mb-3">THE CLEAN SEVEN™ STANDARD</div>
+            <h2 class="font-serif mq-h2 text-parchment mb-4">
+              What we leave out is just as intentional as what we put in.
+            </h2>
+            <p class="text-sm sm:text-base text-parchment/75 leading-relaxed mb-7 max-w-md">
+              Clean does not mean natural, and clinical does not mean harsh. Every MEDIQUS formula excludes these seven shortcut categories—verified up front, zero fine print.
+            </p>
           </div>
-
-          <div class="flex items-center justify-between font-mono text-xs text-parchment/60 pt-4 border-t border-parchment/15">
-            <span>DECODED: <strong class="text-uv">${decodedCount} / 7</strong></span>
-            <button type="button" onclick="navigate('philosophy')" class="underline underline-offset-4 text-parchment hover:text-uv">
-              FULL MONOGRAPH →
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="navigate('philosophy')" class="btn-dark-primary px-5 min-h-[46px] text-xs font-semibold">
+              READ FULL PHILOSOPHY →
             </button>
           </div>
         </div>
 
-        <!-- Interactive Tap-to-Decode Swiss Card -->
-        <div class="lg:col-span-7 p-5 sm:p-8 lg:p-16 flex flex-col items-center justify-center">
-          <div
-            onclick="flipDecodeCard()"
-            role="button"
-            tabindex="0"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipDecodeCard();}"
-            class="decode-card cursor-pointer w-full max-w-lg bg-parchment text-ink border-2 border-parchment p-6 sm:p-8 select-none"
-          >
-            <div class="flex items-center justify-between font-mono text-xs tracking-[0.14em] pb-3 mb-5 border-b border-hairline">
-              <span class="text-amberpharma font-semibold">EXCLUSION ${activeDecode.num} / 07</span>
-              <span class="px-2 py-0.5 ${state.decodeFlipped ? 'bg-olive text-parchment' : 'bg-ink text-parchment'} font-semibold">
-                ${state.decodeFlipped ? 'DECODED ✓' : 'TAP TO DECODE'}
+        <!-- Swiss Clinical Lab Scan Sheet (All 7 visible at once; auto-stamps PASS ✓ on scroll) -->
+        <div class="lg:col-span-7 p-4 xs:p-5 sm:p-8 lg:p-14">
+          <div class="lab-scan-sheet bg-parchment text-ink border-2 border-parchment">
+            <div class="px-4 sm:px-6 py-3.5 border-b-2 border-ink flex items-center justify-between gap-3 bg-linen">
+              <div>
+                <div class="font-mono text-xs font-semibold tracking-[0.14em] text-ink">CLEAN SEVEN™ LAB SCAN</div>
+                <div class="font-mono text-[10px] sm:text-[11px] text-graphite tracking-wider">EVERY MEDIQUS FORMULATION</div>
+              </div>
+              <span class="lab-scan-status font-mono text-[11px] sm:text-xs font-semibold text-olive tracking-wider shrink-0">
+                ALL 7 CLEAR ✓
               </span>
             </div>
 
-            ${!state.decodeFlipped ? `
-              <div class="py-4 sm:py-6">
-                <div class="font-mono text-xs text-graphite tracking-widest uppercase mb-2">WHAT OTHER FORMULAS USE</div>
-                <h3 class="font-serif text-3xl sm:text-4xl text-ink mb-3">${activeDecode.name}</h3>
-                <p class="text-sm sm:text-base text-graphite leading-relaxed mb-6">${activeDecode.tagline}</p>
-                <div class="border-t border-dashed border-ink/40 pt-4 flex items-center justify-between font-mono text-xs font-semibold text-ink">
-                  <span>TAP CARD TO REVEAL WHY WE BAN IT</span>
-                  <span class="text-amberpharma">↻ FLIP</span>
-                </div>
-              </div>
-            ` : `
-              <div class="py-1 sm:py-2 space-y-4">
-                <div>
-                  <div class="font-mono text-[11px] tracking-[0.14em] text-amberpharma font-semibold mb-1">WHY WE BAN ${activeDecode.name.toUpperCase()}</div>
-                  <p class="text-xs sm:text-sm text-graphite leading-relaxed">${activeDecode.whyOut}</p>
-                </div>
-                <div class="bg-linen p-3.5 border-l-2 border-olive">
-                  <div class="font-mono text-[11px] tracking-[0.14em] text-olive font-semibold mb-1">MEDIQUS ARCHITECTURE INSTEAD</div>
-                  <p class="text-xs sm:text-sm text-ink font-medium leading-relaxed">${activeDecode.instead}</p>
-                </div>
-              </div>
-            `}
-          </div>
+            <div class="divide-y divide-hairline">
+              ${CLEAN_SEVEN_ITEMS.map(item => `
+                <button
+                  type="button"
+                  onclick="openPhilosophyItem('${item.num}')"
+                  class="scan-row w-full px-4 sm:px-6 py-3.5 text-left hover:bg-linen/70 group flex items-center justify-between gap-3 focus:outline-none"
+                >
+                  <div class="min-w-0 flex items-baseline gap-3">
+                    <span class="font-mono text-[11px] text-amberpharma font-semibold shrink-0">${item.num}</span>
+                    <div class="min-w-0">
+                      <div class="font-mono text-xs font-semibold tracking-[0.04em] text-ink group-hover:text-amberpharma transition-colors">
+                        ${item.name}
+                      </div>
+                      <div class="text-xs text-graphite truncate sm:whitespace-normal leading-snug mt-0.5">
+                        ${item.tagline}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 font-mono">
+                    <span class="hidden xs:inline text-xs text-graphite">0%</span>
+                    <span class="scan-stamp text-[10px] sm:text-[11px] px-2 py-0.5 border border-olive text-olive font-semibold tracking-wider bg-parchment">
+                      PASS ✓
+                    </span>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
 
-          <div class="w-full max-w-lg flex items-center justify-between gap-3 mt-6">
-            <button type="button" onclick="stepDecodeCard(-1)" class="font-mono text-xs px-4 min-h-[44px] border border-parchment/40 text-parchment hover:border-parchment transition-colors">
-              ← PREV
-            </button>
-            <button type="button" onclick="stepDecodeCard(1)" class="btn-dark-primary flex-1 min-h-[44px] text-xs text-center">
-              ${dIdx < CLEAN_SEVEN_ITEMS.length - 1 ? 'NEXT EXCLUSION →' : 'RESTART DECK ↻'}
-            </button>
+            <div class="px-4 sm:px-6 py-2.5 border-t border-hairline bg-linen/50 flex items-center justify-between font-mono text-[10px] sm:text-[11px] text-graphite">
+              <span>TAP ANY ROW FOR FULL FORMULATION RATIONALE</span>
+              <span class="text-ink font-semibold">07 / 07</span>
+            </div>
           </div>
         </div>
       </div>
@@ -322,28 +304,6 @@ function renderHomeView() {
       </div>
     </div>
   `;
-}
-
-function selectDecodeCard(idx) {
-  state.decodeIdx = (idx + CLEAN_SEVEN_ITEMS.length) % CLEAN_SEVEN_ITEMS.length;
-  state.decodeFlipped = false;
-  renderApp();
-}
-
-function flipDecodeCard() {
-  state.decodeFlipped = !state.decodeFlipped;
-  const item = CLEAN_SEVEN_ITEMS[state.decodeIdx || 0];
-  if (state.decodeFlipped && item) {
-    state.decodedSet = Object.assign({}, state.decodedSet, { [item.num]: true });
-  }
-  renderApp();
-}
-
-function stepDecodeCard(delta) {
-  const next = ((state.decodeIdx || 0) + delta + CLEAN_SEVEN_ITEMS.length) % CLEAN_SEVEN_ITEMS.length;
-  state.decodeIdx = next;
-  state.decodeFlipped = false;
-  renderApp();
 }
 
 function openPhilosophyItem(num) {

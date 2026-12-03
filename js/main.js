@@ -297,16 +297,16 @@ if (document.readyState === 'loading') {
 
 
 function initRevealObserver() {
-  const els = document.querySelectorAll('.mq-reveal');
+  const els = document.querySelectorAll('.mq-reveal, .lab-scan-sheet');
   if (!els.length) return;
   if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    els.forEach(el => el.classList.add('is-visible'));
+    els.forEach(el => { el.classList.add('is-visible'); if (el.classList.contains('lab-scan-sheet')) el.classList.add('is-scanned'); });
     return;
   }
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        e.target.classList.add('is-visible');
+        e.target.classList.add('is-visible'); if (e.target.classList.contains('lab-scan-sheet')) e.target.classList.add('is-scanned');
         io.unobserve(e.target);
       }
     });
