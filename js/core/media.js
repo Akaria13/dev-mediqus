@@ -181,22 +181,22 @@ function renderSkinProofSVG(productId) {
 
 function renderDossierFrame(product) {
   return `
-    <div class="w-full max-w-md mx-auto border border-ink bg-parchment max-h-full overflow-hidden">
-      <div class="px-3 py-2 lg:px-4 lg:py-3 border-b border-ink bg-ink text-parchment flex items-center justify-between font-mono text-[10px] lg:text-xs tracking-[0.1em]">
+    <div class="w-full max-w-md mx-auto border border-ink bg-parchment">
+      <div class="px-4 py-3 border-b border-ink bg-ink text-parchment flex items-center justify-between font-mono text-xs tracking-[0.12em]">
         <span>CLINICAL VERIFICATION DOSSIER</span>
         <span>${product.id === 'sunscreen' ? 'REF · 01' : 'REF · 02'}</span>
       </div>
-      <div class="divide-y divide-hairline font-mono text-[10px] lg:text-xs">
+      <div class="divide-y divide-hairline font-mono text-xs">
         ${product.dossierRows.map(row => `
-          <div class="px-3 py-1.5 lg:px-4 lg:py-3 flex items-center justify-between gap-2">
-            <span class="text-graphite truncate">${sc(row.label)}</span>
-            <span class="font-semibold text-right shrink-0 ${row.tone === 'olive' ? 'text-olive' : 'text-ink'}">${sc(row.value)}</span>
+          <div class="px-4 py-3.5 flex items-center justify-between gap-3">
+            <span class="text-graphite">${sc(row.label)}</span>
+            <span class="font-semibold text-right ${row.tone === 'olive' ? 'text-olive' : 'text-ink'}">${sc(row.value)}</span>
           </div>
         `).join('')}
       </div>
-      <div class="px-3 py-1.5 lg:px-4 lg:py-2.5 border-t border-ink bg-linen font-mono text-[10px] lg:text-xs tracking-wider text-graphite flex justify-between">
+      <div class="px-4 py-2.5 border-t border-ink bg-linen font-mono text-xs tracking-wider text-graphite flex justify-between">
         <span>STATUS: ${SHOW_PLACEHOLDER_FLAGS ? 'SAMPLE DATA' : 'VERIFIED'}</span>
-        <span>MEDIQUS R&amp;D</span>
+        <span>MEDIQUS CLINICAL R&amp;D</span>
       </div>
     </div>
   `;

@@ -8,14 +8,14 @@
   <meta property="og:title" content="MEDIQUS — Clean by Intention. Clinical by Science." />
   <meta property="og:description" content="In-vivo tested Daily Shield SPF 50+ PA++++ and pH 5.5 Balancing Cleanser. Engineered for Indian heat & humidity. Free launch shipping." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#F7F5F0" />
+  <meta name="theme-color" content="#FCFCFB" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231B1A17'/%3E%3Ctext x='32' y='44' fill='%23F5F2EB' font-family='monospace' font-size='34' font-weight='700' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
   <script id="mediqus-jsonld" type="application/ld+json">{}</script>
 
   <!-- Google Fonts: Pure Swiss Clinical Brutalism (Lean Weights for Fast 4G/5G Load) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -25,19 +25,19 @@
         extend: {
           screens: { xs: '360px', duo: '540px', fold: '672px' },
           colors: {
-            parchment: '#F7F5F0',
-            linen: '#EDEAE2',
+            parchment: '#FCFCFB',
+            linen: '#F3F3F0',
             ink: '#141413',
             graphite: '#57534E',
-            hairline: '#D6D1C6',
+            hairline: '#DCDCD6',
             amberpharma: '#B44324',
             olive: '#1B5E42',
             uv: '#F0C419',
           },
           fontFamily: {
-            serif: ['Archivo', 'system-ui', 'sans-serif'],
-            sans: ['Archivo', 'system-ui', 'sans-serif'],
-            mono: ['"Space Mono"', 'monospace'],
+            serif: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
           },
           borderRadius: {
             none: '0px',
@@ -67,7 +67,7 @@
     </div>
 
     <!-- 50/50 Swiss Architectural Grid Header (Fixed 56px) -->
-    <header class="bg-parchment border-t border-ink border-b-2 border-ink">
+    <header class="bg-parchment border-t border-b-2 border-ink">
       <div class="max-w-[1440px] mx-auto h-14 flex items-center justify-between lg:grid lg:grid-cols-2">
         <!-- Left 50% Cell: Brand Wordmark + Boxed Account Cell + Mobile Controls -->
         <div class="w-full h-full pl-3 xs:pl-4 sm:pl-6 lg:pl-8 pr-3 xs:pr-4 sm:pr-6 lg:pr-0 flex items-center justify-between lg:border-r lg:border-ink">
@@ -85,18 +85,18 @@
             <span id="nav-account-label">ACCOUNT · TRACK</span>
           </button>
 
-          <!-- Mobile-only Balanced Framed Bag & Menu Controls -->
+          <!-- Mobile-only UV Yellow Bag & Menu Triggers -->
           <div class="flex items-center gap-2 lg:hidden shrink-0">
-            <button onclick="openCart('cart')" aria-label="Open bag" class="h-10 px-3 border border-ink bg-uv text-ink font-semibold hover:bg-ink hover:text-uv font-mono text-xs tracking-[0.06em] transition-colors flex items-center gap-1.5">
-              <span>BAG</span>
-              <span id="mobile-bag-count" class="font-semibold">[0]</span>
-            </button>
-            <button onclick="toggleMobileMenu()" class="h-10 px-3 border border-ink bg-parchment text-ink font-mono text-xs tracking-[0.06em] hover:bg-linen transition-colors flex items-center gap-1.5" aria-label="Toggle Menu">
-              <span aria-hidden="true" class="text-sm leading-none">≡</span>
-              <span>MENU</span>
-            </button>
-          </div>
+          <button type="button" onclick="openDrawer('cart')" aria-label="Open bag" class="min-h-[38px] px-3 border border-ink bg-uv text-ink font-semibold hover:bg-ink hover:text-uv font-mono text-xs tracking-[0.06em] transition-colors flex items-center gap-1.5">
+            <span>BAG</span>
+            <span id="mobile-bag-count" class="font-semibold">[0]</span>
+          </button>
+          <button type="button" onclick="toggleMobileMenu()" class="min-h-[38px] px-3 border border-ink bg-parchment text-ink font-mono text-xs tracking-wider hover:bg-linen transition-colors flex items-center gap-1.5" aria-label="Toggle Menu">
+            <span aria-hidden="true">≡</span>
+            <span>MENU</span>
+          </button>
         </div>
+      </div>
 
         <!-- Right 50% Cell: 4 Exact Equal-Width Architectural Nav Cells -->
         <nav class="hidden lg:grid lg:grid-cols-4 h-full font-mono text-xs tracking-[0.02em]" aria-label="Primary Navigation">
@@ -176,11 +176,11 @@
     </div>
 
     <div id="drawer-content" class="flex-1 overflow-y-auto"></div>
-    <div id="drawer-footer" class="relative border-t border-ink bg-linen p-4 sm:p-5 safe-pb-drawer shrink-0"></div>
+    <div id="drawer-footer" class="relative border-t border-ink bg-linen p-4 sm:p-5 pb-[calc(1.75rem+env(safe-area-inset-bottom,0px))] shrink-0"></div>
   </aside>
 
   <!-- SECTION: Equal-Weight Cookie Consent Dialog (Stub: Replace with Shopify Customer Privacy API) -->
-  <div id="cookie-banner" role="dialog" aria-label="Cookie preferences" class="hidden fixed bottom-0 left-0 right-0 sm:left-5 sm:right-auto sm:bottom-5 sm:max-w-sm z-[60] bg-parchment border border-ink p-5">
+  <div id="cookie-banner" role="dialog" aria-label="Cookie preferences" class="hidden fixed bottom-0 left-0 right-0 sm:left-5 sm:right-auto sm:bottom-5 sm:max-w-sm z-30 bg-parchment border border-ink p-5">
     <p class="font-medium mb-1">We use cookies</p>
     <p class="text-sm text-graphite leading-relaxed mb-4">Essential cookies keep your bag and checkout working. With your OK we also use analytics and advertising cookies. <button onclick="navigate('cookies')" class="underline underline-offset-4 text-ink">Cookie Policy</button></p>
     <div class="grid grid-cols-2 gap-2">
@@ -230,10 +230,10 @@
     </form>
   </div>
 
-  <!-- Preview-only inventory simulator (visible only while DEMO_MODE = true; docked quietly below footer — never overlaps viewport) -->
-  <div id="inv-sim" class="hidden bg-linen border-t border-hairline px-4 sm:px-6 lg:px-8 py-3 font-mono text-xs">
-    <details class="max-w-[1440px] mx-auto bg-ink text-parchment border border-ink w-fit">
-      <summary class="px-3 py-2 cursor-pointer text-[11px] sm:text-xs">DEV · INVENTORY SIMULATOR</summary>
+  <!-- Preview-only inventory simulator (visible only while DEMO_MODE = true) -->
+  <div id="inv-sim" class="hidden fixed right-3 bottom-24 z-30 font-mono text-xs">
+    <details class="bg-ink text-parchment border border-ink">
+      <summary class="px-3 py-2 cursor-pointer">INVENTORY SIMULATOR</summary>
       <div class="p-3 space-y-2 w-60">
         <label class="flex items-center justify-between gap-2">Daily Shield <input id="inv-sun" type="number" min="0" onchange="setStock('sunscreen', this.value)" class="w-20 px-2 py-1 bg-parchment text-ink" /></label>
         <label class="flex items-center justify-between gap-2">Cleanser <input id="inv-cln" type="number" min="0" onchange="setStock('cleanser', this.value)" class="w-20 px-2 py-1 bg-parchment text-ink" /></label>
