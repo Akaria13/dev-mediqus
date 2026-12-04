@@ -471,7 +471,36 @@ button, a, [role="button"], input, select, summary { touch-action: manipulation;
   }
 }
 
-/* Optical Precision Pricing & Typography Polish (v2.5) */
+/* v2.4: Viewport-Framed Mobile Gallery, Zero-CLS Slots & iOS Safari Drawer Clearance */
+.pdp-mobile-stage {
+  height: clamp(210px, 31svh, 265px);
+}
+.pdp-mobile-stage svg {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+}
+.pdp-mobile-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.safe-pb-drawer {
+  padding-bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px));
+}
+html.drawer-open,
+html.drawer-open body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Optical Precision Pricing & Typography Polish (v2.5 merged into v3.1) */
 .price-nums {
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;

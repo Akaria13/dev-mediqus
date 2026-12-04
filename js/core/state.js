@@ -258,9 +258,8 @@ function pdpCTAs(product) {
     </div>`;
   return `
     ${s === 'low' ? `<div class="mb-2.5 font-mono text-xs font-semibold text-amberpharma">ONLY ${stockOf(product.id)} LEFT IN STOCK</div>` : ''}
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3.5">
-      <button onclick="addToCart('${product.id}', true, 'cart', this)" class="btn-primary py-3.5 text-xs font-semibold">ADD TO BAG — ₹${product.price.toLocaleString('en-IN')}</button>
-      <button onclick="ensureInCart('${product.id}', 'checkout')" class="btn-secondary py-3.5 text-xs font-semibold">EXPRESS CHECKOUT →</button>
+    <div class="mb-5">
+      <button onclick="addToCart('${product.id}', true, 'cart', this)" class="w-full btn-primary min-h-[52px] py-3.5 text-xs font-semibold">ADD TO BAG — ₹${product.price.toLocaleString('en-IN')}</button>
     </div>`;
 }
 function pdpDuoFallback(product, other) {
@@ -453,9 +452,9 @@ function checkPincode(ev) {
   const out = document.getElementById('pin-result');
   const btn = ev.target.querySelector('button[type="submit"]');
   const pin = input.value.replace(/\D/g, '');
+  const pinSpan = out.querySelector('span') || out;
   if (!/^[1-9][0-9]{5}$/.test(pin)) {
-    out.classList.add('mt-2.5');
-    out.textContent = 'Enter a valid 6-digit pincode.';
+    pinSpan.textContent = 'Enter a valid 6-digit pincode.';
     return;
   }
 
@@ -476,8 +475,7 @@ function checkPincode(ev) {
       btn.disabled = false;
       btn.textContent = 'CHECK';
     }
-    out.classList.add('mt-2.5');
-    out.innerHTML = pinResultHTML(pin);
+    pinSpan.innerHTML = pinResultHTML(pin);
   }, SYNC_DELAY_MS);
 }
 
