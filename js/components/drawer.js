@@ -149,8 +149,8 @@ function renderDrawer() {
           const atMax = item.qty >= maxQty(p.id);
           return `
             <div class="p-5 flex gap-4 transition-opacity duration-150 ${isItemSyncing ? 'opacity-60 pointer-events-none' : ''}">
-              <div class="w-16 h-20 bg-linen border border-hairline flex items-center justify-center shrink-0 overflow-hidden">
-                ${p.id === 'sunscreen' ? renderSunscreenSVG('h-16') : renderCleanserSVG('h-16')}
+              <div class="w-16 h-16 bg-linen border border-hairline flex items-center justify-center shrink-0 overflow-hidden">
+                ${renderBagThumbMedia(p.id, 'h-14')}
               </div>
               <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-start gap-2">
@@ -457,6 +457,7 @@ function renderDrawer() {
       <button onclick="closeCart()" class="w-full btn-secondary py-3.5 text-xs mt-2">CONTINUE SHOPPING</button>
     `;
   }
+  revealLoadedImages();
 }
 
 

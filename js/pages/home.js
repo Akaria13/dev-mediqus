@@ -29,16 +29,16 @@ function renderHomeView() {
             <!-- Compact Mobile & Tablet Inline Visual Strip -->
             <div class="grid grid-cols-2 gap-2.5 sm:gap-4 mb-5 sm:mb-7 lg:hidden">
               <div onclick="navigate('sunscreen')" class="cursor-pointer bg-linen border border-ink p-2.5 sm:p-3.5 text-left">
-                <div class="bg-parchment border border-hairline overflow-hidden mb-2 ${stockStatus('sunscreen') === 'out' ? 'opacity-60' : ''}">
-                  ${renderSunscreenSVG('h-32 xs:h-36 sm:h-48', true)}
+                <div class="${MEDIA.sunscreenHeroThumb ? 'aspect-square' : ''} bg-parchment border border-hairline overflow-hidden mb-2 ${stockStatus('sunscreen') === 'out' ? 'opacity-60' : ''}">
+                  ${renderHomeHeroCardMedia('sunscreen', 'h-32 xs:h-36 sm:h-48')}
                 </div>
                 <div class="font-mono text-[10px] xs:text-[11px] text-amberpharma font-semibold tracking-wider">01 · AM SHIELD</div>
                 <div class="font-mono text-xs font-semibold uppercase truncate">DAILY SHIELD</div>
                 <div class="font-mono text-[11px] text-graphite">50 ML · ₹1,299</div>
               </div>
               <div onclick="navigate('cleanser')" class="cursor-pointer bg-linen border border-ink p-2.5 sm:p-3.5 text-left">
-                <div class="bg-parchment border border-hairline overflow-hidden mb-2 ${stockStatus('cleanser') === 'out' ? 'opacity-60' : ''}">
-                  ${renderCleanserSVG('h-32 xs:h-36 sm:h-48', true)}
+                <div class="${MEDIA.cleanserHeroThumb ? 'aspect-square' : ''} bg-parchment border border-hairline overflow-hidden mb-2 ${stockStatus('cleanser') === 'out' ? 'opacity-60' : ''}">
+                  ${renderHomeHeroCardMedia('cleanser', 'h-32 xs:h-36 sm:h-48')}
                 </div>
                 <div class="font-mono text-[10px] xs:text-[11px] text-amberpharma font-semibold tracking-wider">02 · PM RESET</div>
                 <div class="font-mono text-xs font-semibold uppercase truncate">CLEANSER pH 5.5</div>
@@ -68,35 +68,55 @@ function renderHomeView() {
         </div>
 
         <!-- Desktop Full Studio Bottle Stage (lg+) -->
-        <div class="hidden lg:flex bg-linen lg:p-16 xl:p-20 flex-col justify-between">
+        <div class="hidden lg:flex bg-linen lg:p-12 xl:p-16 flex-col justify-between">
           <div class="flex items-center justify-between font-mono text-xs tracking-[0.12em] text-graphite border-b border-hairline pb-3 mb-6">
             <span>THE DAILY SYSTEM</span>
             <span>02 FORMULATIONS</span>
           </div>
 
-          <div class="grid grid-cols-2 gap-5 items-end my-auto py-2">
-            <div onclick="navigate('sunscreen')" class="cursor-pointer group text-center">
-              <div class="bg-parchment border border-ink overflow-hidden transition-transform duration-200 group-hover:-translate-y-1 ${stockStatus('sunscreen') === 'out' ? 'opacity-60' : ''}">
-                ${renderSunscreenSVG('h-72', true)}
+          ${MEDIA.homeHeroDuo ? `
+            <div class="my-auto">
+              <div class="aspect-[16/9] bg-parchment border border-ink overflow-hidden">
+                ${renderHomeHeroDuoMedia()}
               </div>
-              <div class="mt-3.5 pt-3 border-t border-ink/15 text-left">
-                <div class="font-mono text-xs text-amberpharma font-semibold tracking-widest flex flex-wrap items-center gap-y-1"><span>01 · AM SHIELD</span>${stockTag('sunscreen')}</div>
-                <div class="font-mono text-xs font-semibold mt-0.5 uppercase">DAILY SHIELD SPF 50+</div>
-                <div class="font-mono text-xs text-graphite">50 ML · ₹1,299</div>
+              <div class="grid grid-cols-2 border-x border-b border-ink bg-parchment divide-x divide-ink">
+                <div onclick="navigate('sunscreen')" class="cursor-pointer p-4 hover:bg-linen transition-colors text-left ${stockStatus('sunscreen') === 'out' ? 'opacity-60' : ''}">
+                  <div class="font-mono text-xs text-amberpharma font-semibold tracking-widest flex flex-wrap items-center gap-y-1"><span>01 · AM SHIELD</span>${stockTag('sunscreen')}</div>
+                  <div class="font-mono text-xs font-semibold mt-0.5 uppercase">DAILY SHIELD SPF 50+</div>
+                  <div class="font-mono text-xs text-graphite">50 ML · ₹1,299</div>
+                </div>
+                <div onclick="navigate('cleanser')" class="cursor-pointer p-4 hover:bg-linen transition-colors text-left ${stockStatus('cleanser') === 'out' ? 'opacity-60' : ''}">
+                  <div class="font-mono text-xs text-amberpharma font-semibold tracking-widest flex flex-wrap items-center gap-y-1"><span>02 · PM RESET</span>${stockTag('cleanser')}</div>
+                  <div class="font-mono text-xs font-semibold mt-0.5 uppercase">BALANCING CLEANSER</div>
+                  <div class="font-mono text-xs text-graphite">150 ML · ₹999</div>
+                </div>
               </div>
             </div>
+          ` : `
+            <div class="grid grid-cols-2 gap-5 items-end my-auto py-2">
+              <div onclick="navigate('sunscreen')" class="cursor-pointer group text-center">
+                <div class="bg-parchment border border-ink overflow-hidden transition-transform duration-200 group-hover:-translate-y-1 ${stockStatus('sunscreen') === 'out' ? 'opacity-60' : ''}">
+                  ${renderSunscreenSVG('h-72', true)}
+                </div>
+                <div class="mt-3.5 pt-3 border-t border-ink/15 text-left">
+                  <div class="font-mono text-xs text-amberpharma font-semibold tracking-widest flex flex-wrap items-center gap-y-1"><span>01 · AM SHIELD</span>${stockTag('sunscreen')}</div>
+                  <div class="font-mono text-xs font-semibold mt-0.5 uppercase">DAILY SHIELD SPF 50+</div>
+                  <div class="font-mono text-xs text-graphite">50 ML · ₹1,299</div>
+                </div>
+              </div>
 
-            <div onclick="navigate('cleanser')" class="cursor-pointer group text-center">
-              <div class="bg-parchment border border-ink overflow-hidden transition-transform duration-200 group-hover:-translate-y-1 ${stockStatus('cleanser') === 'out' ? 'opacity-60' : ''}">
-                ${renderCleanserSVG('h-72', true)}
-              </div>
-              <div class="mt-3.5 pt-3 border-t border-ink/15 text-left">
-                <div class="font-mono text-xs text-amberpharma font-semibold tracking-widest flex flex-wrap items-center gap-y-1"><span>02 · PM RESET</span>${stockTag('cleanser')}</div>
-                <div class="font-mono text-xs font-semibold mt-0.5 uppercase">BALANCING CLEANSER</div>
-                <div class="font-mono text-xs text-graphite">150 ML · ₹999</div>
+              <div onclick="navigate('cleanser')" class="cursor-pointer group text-center">
+                <div class="bg-parchment border border-ink overflow-hidden transition-transform duration-200 group-hover:-translate-y-1 ${stockStatus('cleanser') === 'out' ? 'opacity-60' : ''}">
+                  ${renderCleanserSVG('h-72', true)}
+                </div>
+                <div class="mt-3.5 pt-3 border-t border-ink/15 text-left">
+                  <div class="font-mono text-xs text-amberpharma font-semibold tracking-widest flex flex-wrap items-center gap-y-1"><span>02 · PM RESET</span>${stockTag('cleanser')}</div>
+                  <div class="font-mono text-xs font-semibold mt-0.5 uppercase">BALANCING CLEANSER</div>
+                  <div class="font-mono text-xs text-graphite">150 ML · ₹999</div>
+                </div>
               </div>
             </div>
-          </div>
+          `}
 
           <div class="mt-6 pt-3 border-t border-hairline flex items-center justify-between font-mono text-xs text-graphite">
             <span>CALIBRATED FOR 38°C+ HUMIDITY</span>
@@ -150,8 +170,8 @@ function renderHomeView() {
                   <span class="text-graphite uppercase">${p.format.split(' · ')[0]}</span>
                 </div>
 
-                <div onclick="navigate('${p.id}')" class="cursor-pointer bg-linen/50 border border-hairline hover:border-ink overflow-hidden hard-hover py-7 sm:py-8 mb-5 sm:mb-6 flex items-center justify-center">
-                  ${p.id === 'sunscreen' ? renderSunscreenSVG('h-52 sm:h-64') : renderCleanserSVG('h-52 sm:h-64')}
+                <div onclick="navigate('${p.id}')" class="cursor-pointer bg-linen/50 border border-hairline hover:border-ink overflow-hidden hard-hover ${(p.id === 'sunscreen' ? MEDIA.sunscreenShowcase : MEDIA.cleanserShowcase) ? 'aspect-[4/3]' : 'py-7 sm:py-8'} mb-5 sm:mb-6 flex items-center justify-center">
+                  ${renderShowcaseMedia(p.id)}
                 </div>
 
                 <div class="flex items-center gap-2 mb-1">

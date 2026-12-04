@@ -135,7 +135,8 @@ function updateStructuredData() {
   if (!el) return;
   if (state.view === 'sunscreen' || state.view === 'cleanser') {
     const p = PRODUCTS[state.view];
-    el.textContent = JSON.stringify({
+    const relImg = state.view === 'sunscreen' ? MEDIA.sunscreenVessel : MEDIA.cleanserVessel;
+    const payload = {
       '@context': 'https://schema.org/',
       '@type': 'Product',
       name: p.name,
@@ -147,7 +148,12 @@ function updateStructuredData() {
         price: String(p.price),
         availability: stockOf(p.id) > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'
       }
-    });
+    };
+    if (relImg) {
+      try { payload.image = new URL(relImg, location.href).href; }
+      catch (e) { payload.image = relImg; }
+    }
+    el.textContent = JSON.stringify(payload);
   } else {
     el.textContent = '{}';
   }

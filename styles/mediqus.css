@@ -485,6 +485,11 @@ button, a, [role="button"], input, select, summary { touch-action: manipulation;
   height: 100%;
   object-fit: cover;
 }
+[data-shopify-media-slot="fig-01"] .pdp-mobile-stage img {
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;

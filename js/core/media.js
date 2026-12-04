@@ -11,6 +11,54 @@ function renderMediaImage(url, alt, fallbackHTML, isHero = false) {
   return fallbackHTML;
 }
 
+function renderHomeHeroDuoMedia() {
+  return renderMediaImage(
+    MEDIA.homeHeroDuo,
+    'MEDIQUS The Daily Duo — 02 Balancing Cleanser pH 5.5 (150 ml) and 01 Daily Shield SPF 50+ PA++++ (50 ml)',
+    '',
+    true
+  );
+}
+
+function renderHomeHeroCardMedia(productId, heightClass = 'h-32 xs:h-36 sm:h-48') {
+  if (productId === 'sunscreen') {
+    const fallback = renderSunscreenSVG(heightClass, true);
+    return MEDIA.sunscreenHeroThumb
+      ? renderMediaImage(MEDIA.sunscreenHeroThumb, 'MEDIQUS Daily Shield SPF 50+ PA++++ 50 ml Airless Pump', fallback, true)
+      : fallback;
+  }
+  const fallback = renderCleanserSVG(heightClass, true);
+  return MEDIA.cleanserHeroThumb
+    ? renderMediaImage(MEDIA.cleanserHeroThumb, 'MEDIQUS Balancing Cleanser pH 5.5 150 ml Pump Bottle', fallback, true)
+    : fallback;
+}
+
+function renderShowcaseMedia(productId) {
+  if (productId === 'sunscreen') {
+    const fallback = renderSunscreenSVG('h-52 sm:h-64');
+    return MEDIA.sunscreenShowcase
+      ? renderMediaImage(MEDIA.sunscreenShowcase, 'MEDIQUS 01 Daily Shield SPF 50+ PA++++ — Step 01 Shield & Protect', fallback, false)
+      : fallback;
+  }
+  const fallback = renderCleanserSVG('h-52 sm:h-64');
+  return MEDIA.cleanserShowcase
+    ? renderMediaImage(MEDIA.cleanserShowcase, 'MEDIQUS 02 Balancing Cleanser pH 5.5 — Step 02 Wash & Reset', fallback, false)
+    : fallback;
+}
+
+function renderBagThumbMedia(productId, heightClass = 'h-14') {
+  if (productId === 'sunscreen') {
+    const fallback = renderSunscreenSVG(heightClass);
+    return MEDIA.sunscreenBag
+      ? renderMediaImage(MEDIA.sunscreenBag, 'MEDIQUS Daily Shield SPF 50+ PA++++ 50 ml', fallback, false)
+      : fallback;
+  }
+  const fallback = renderCleanserSVG(heightClass);
+  return MEDIA.cleanserBag
+    ? renderMediaImage(MEDIA.cleanserBag, 'MEDIQUS Balancing Cleanser 150 ml', fallback, false)
+    : fallback;
+}
+
 function renderSunscreenSVG(heightClass = 'h-72', isHero = false) {
   const svg = `
     <svg viewBox="0 0 220 340" class="${heightClass} w-auto mx-auto select-none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MEDIQUS Daily Shield 50 ml Airless Pump Bottle">

@@ -12,15 +12,22 @@ const SYNC_DELAY_MS = 240;
 const DUO_DISCOUNT = 199;
 const TWIN_SAVE = 150;
 
-/* Photo-Ready Media Config: Paste real Shopify/CDN image URLs once your shoot is ready.
+/* Photo-Ready Media Config: Local compressed web assets (200x200 / 800x800 WebP + 1200–1440px JPEG).
    Leave empty ('') to automatically render the refined apothecary SVG vessels & texture proofs. */
 const MEDIA = {
-  sunscreenVessel: '',   // 50 ml matte airless pump on warm stone/linen
-  sunscreenTexture: '',  // Macro breathable serum-fluid swatch
-  sunscreenSkin: '',     // Unretouched Fitzpatrick III–V dry-down shot
-  cleanserVessel: '',    // 150 ml amber glass pump bottle on stone/linen
-  cleanserTexture: '',   // Clear aqueous gel lather swatch
-  cleanserSkin: ''       // Post-rinse calm skin shot
+  homeHeroDuo: 'images/web/daily-duo-hero.jpg',
+  sunscreenHeroThumb: 'images/mediqus-square-thumbnails/01-daily-shield-fig01-800x800.webp',
+  cleanserHeroThumb: 'images/mediqus-square-thumbnails/02-balancing-cleanser-fig01-800x800.webp',
+  sunscreenShowcase: 'images/web/showcase-daily-shield.jpg',
+  cleanserShowcase: 'images/web/showcase-balancing-cleanser.jpg',
+  sunscreenBag: 'images/mediqus-square-thumbnails/01-daily-shield-bag-200x200.webp',
+  cleanserBag: 'images/mediqus-square-thumbnails/02-balancing-cleanser-bag-200x200.webp',
+  sunscreenVessel: 'images/web/daily-shield-vessel.jpg',
+  sunscreenTexture: 'images/web/daily-shield-texture.jpg',
+  sunscreenSkin: 'images/web/daily-shield-skin.jpg',
+  cleanserVessel: 'images/web/balancing-cleanser-vessel.jpg',
+  cleanserTexture: 'images/web/balancing-cleanser-texture.jpg',
+  cleanserSkin: 'images/web/balancing-cleanser-skin.jpg'
 };
 
 const C = {

@@ -31,7 +31,7 @@ const PRODUCTS = {
       'Designed to live at your mirror. Daily Shield solves the oldest paradox in skincare: independently in-vivo tested SPF 50+ PA++++ protection delivered with weightless, Korean-grade sensory elegance. Clinically patch-tested and engineered from day one for Indian heat, humidity, and sweat—completely silicone-free and PEG-free, with zero white cast and zero greasy after-feel.',
     vesselCaption: '50 ML AIRLESS PUMP · >98% FORMULA EVACUATION · PROTECTS PHOTOSTABLE UV FILTERS FROM AIR',
     textureCaption: '45-SEC BREATHABLE DRY-DOWN · ZERO SILICONES · LAYERS WITHOUT PILLING',
-    skinCaption: 'REAL-SKIN PHOTO SLOT · INVISIBLE SATIN-MATTE ACROSS FITZPATRICK III–V IN 38°C+ HEAT',
+    skinCaption: 'UNRETOUCHED REAL-SKIN PROOF · INVISIBLE SATIN-MATTE ACROSS FITZPATRICK III–V IN 38°C+ HEAT',
     /* Medik8-Inspired Key Actives Spotlight — Replace placeholder names/grades with final formula actives */
     keyActivesIntro: 'Every molecule in Daily Shield earns its place—pairing next-generation photostable UV filters with breathable skin-soothing actives, with zero silicones or PEGs.',
     keyActives: [
@@ -185,7 +185,7 @@ const PRODUCTS = {
       'Designed to live permanently by your sink. Balancing Cleanser pairs clinical purifying power with a cushioned, pH 5.5 gel texture that respects your moisture barrier. Clinically patch-tested and built on modern mild surfactants—with zero harsh sulfates, fragrance, or essential oils—it rinses clean without ever leaving skin tight or squeaky.',
     vesselCaption: '150 ML APOTHECARY PUMP · CALIBRATED 1–2 PUMP DOSAGE · SHATTER-SAFE TRANSIT PACKAGING',
     textureCaption: 'CRYSTAL-CLEAR AQUEOUS GEL · CUSHIONED MICRO-LATHER · ZERO SULFATE STRIPPING',
-    skinCaption: 'REAL-SKIN PHOTO SLOT · CALM, BALANCED POST-RINSE COMFORT WITHOUT REBOUND OIL',
+    skinCaption: 'UNRETOUCHED REAL-SKIN PROOF · CALM, BALANCED POST-RINSE COMFORT WITHOUT REBOUND OIL',
     /* Medik8-Inspired Key Actives Spotlight — Replace placeholder names/grades with final formula actives */
     keyActivesIntro: 'Engineered to remove Daily Shield SPF 50+, sweat, and urban particulate in one 60-second wash—protecting your acid mantle instead of stripping it.',
     keyActives: [

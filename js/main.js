@@ -197,6 +197,12 @@ function hideToast() {
 /* -----------------------------------------------------------------------
  * 8. PAGE VIEW RENDERERS
  * --------------------------------------------------------------------- */
+function revealLoadedImages() {
+  document.querySelectorAll('img.img-reveal').forEach(img => {
+    if (img.complete) img.classList.add('is-loaded');
+  });
+}
+
 function renderApp() {
   const root = document.getElementById('app-root');
   if (!root) return;
@@ -219,6 +225,7 @@ function renderApp() {
   applyInventoryUI();
   updateStructuredData();
   enhanceA11y();
+  revealLoadedImages();
 }
 
 function enhanceA11y() {

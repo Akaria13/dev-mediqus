@@ -37,7 +37,7 @@ function renderPDPView(product) {
                 <button onclick="setMobileSlide(${state.mobileSlide - 1})" aria-label="Previous Figure" class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-parchment/95 border border-ink font-mono text-xs flex items-center justify-center hover:bg-ink hover:text-parchment transition-colors">
                   ←
                 </button>
-                <div class="w-full h-full px-10 flex items-center justify-center overflow-hidden">
+                <div class="w-full h-full ${activeFrame.slot === 'fig-04' ? 'px-10' : ''} flex items-center justify-center overflow-hidden">
                   ${activeFrame.content}
                 </div>
                 <button onclick="setMobileSlide(${state.mobileSlide + 1})" aria-label="Next Figure" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-parchment/95 border border-ink font-mono text-xs flex items-center justify-center hover:bg-ink hover:text-parchment transition-colors">
@@ -64,8 +64,10 @@ function renderPDPView(product) {
                 <span class="text-ink font-semibold">${frames[0].tag}</span>
                 <span class="text-graphite">01 / 04</span>
               </div>
-              <div class="flex-1 flex items-center justify-center p-8 overflow-hidden">
-                ${frames[0].content}
+              <div class="flex-1 flex items-center justify-center p-6 overflow-hidden">
+                ${(product.id === 'sunscreen' ? MEDIA.sunscreenVessel : MEDIA.cleanserVessel)
+                  ? `<div class="aspect-[4/5] h-full max-h-[460px] w-auto max-w-full border border-hairline overflow-hidden flex items-center justify-center">${frames[0].content}</div>`
+                  : frames[0].content}
               </div>
               <figcaption class="px-6 py-3 border-t border-hairline bg-parchment font-mono text-xs tracking-[0.1em] text-graphite">
                 ${frames[0].caption}
@@ -73,20 +75,25 @@ function renderPDPView(product) {
             </figure>
 
             <div class="grid grid-cols-2 divide-x divide-ink">
-              ${[frames[1], frames[2]].map((f, idx) => `
-                <figure class="${f.bgClass} flex flex-col justify-between" data-shopify-media-slot="${f.slot}">
+              ${[frames[1], frames[2]].map((f, idx) => {
+                const hasImg = f.slot === 'fig-02'
+                  ? Boolean(product.id === 'sunscreen' ? MEDIA.sunscreenTexture : MEDIA.cleanserTexture)
+                  : Boolean(product.id === 'sunscreen' ? MEDIA.sunscreenSkin : MEDIA.cleanserSkin);
+                return `
+                <figure class="${f.bgClass} flex flex-col" data-shopify-media-slot="${f.slot}">
                   <div class="px-4 py-3 border-b border-hairline flex items-center justify-between font-mono text-xs tracking-[0.1em]">
                     <span class="text-ink font-semibold truncate">${f.tag.replace(' / ', ' · ')}</span>
                     <span class="text-graphite shrink-0">0${idx + 2}</span>
                   </div>
-                  <div class="flex-1 flex items-center justify-center p-5">
+                  <div class="${hasImg ? 'aspect-[4/3] w-full overflow-hidden flex items-center justify-center' : 'flex-1 flex items-center justify-center p-5'}">
                     ${f.content}
                   </div>
-                  <figcaption class="px-4 py-2.5 border-t border-hairline bg-parchment font-mono text-xs text-graphite leading-snug">
+                  <figcaption class="mt-auto px-4 py-2.5 border-t border-hairline bg-parchment font-mono text-xs text-graphite leading-snug">
                     ${f.caption}
                   </figcaption>
                 </figure>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
 
             <figure class="${frames[3].bgClass} flex flex-col justify-between" data-shopify-media-slot="fig-04">
@@ -151,7 +158,7 @@ function renderPDPView(product) {
               <span class="text-olive font-semibold">${fmtINR(duoPrice())}</span>
             </div>
             <div class="flex items-center gap-3.5 my-2.5">
-              <div class="w-12 h-14 bg-parchment border border-hairline shrink-0 flex items-center justify-center overflow-hidden">${other.id === "sunscreen" ? renderSunscreenSVG("h-12") : renderCleanserSVG("h-12")}</div>
+              <div class="w-14 h-14 bg-parchment border border-hairline shrink-0 flex items-center justify-center overflow-hidden">${renderBagThumbMedia(other.id, 'h-12')}</div>
               <div>
               <div class="text-sm font-semibold text-ink">
               Pair with ${other.shortName} (${other.format.split(' · ')[0].toLowerCase()})
