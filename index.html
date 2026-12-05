@@ -15,6 +15,11 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231B1A17'/%3E%3Ctext x='32' y='44' fill='%23F5F2EB' font-family='monospace' font-size='34' font-weight='700' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
   <script id="mediqus-jsonld" type="application/ld+json">{}</script>
 
+  <!-- Preload Critical Above-the-Fold Hero WebP Images Immediately -->
+  <link rel="preload" as="image" href="images/web/daily-duo-hero.webp" imagesrcset="images/web/daily-duo-hero-720.webp 720w, images/web/daily-duo-hero.webp 1440w" imagesizes="(min-width: 1024px) 44vw, 100vw" media="(min-width: 1024px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/mediqus-square-thumbnails/01-daily-shield-fig01-800x800.webp" media="(max-width: 1023px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/mediqus-square-thumbnails/02-balancing-cleanser-fig01-800x800.webp" media="(max-width: 1023px)" fetchpriority="high" />
+
   <!-- Google Fonts: Pure Swiss Clinical Brutalism (Lean Weights for Fast 4G/5G Load) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -103,10 +108,10 @@
 
         <!-- Right 50% Cell: 4 Exact Equal-Width Architectural Nav Cells -->
         <nav class="hidden lg:grid lg:grid-cols-4 h-full font-mono text-xs tracking-[0.02em]" aria-label="Primary Navigation">
-          <button id="nav-sunscreen" onclick="navigate('sunscreen')" class="h-full px-1 border-r border-hairline flex items-center justify-center text-center whitespace-nowrap hover:bg-linen transition-colors">
+          <button id="nav-sunscreen" onmouseenter="prefetchProductMedia('sunscreen')" ontouchstart="prefetchProductMedia('sunscreen')" onclick="navigate('sunscreen')" class="h-full px-1 border-r border-hairline flex items-center justify-center text-center whitespace-nowrap hover:bg-linen transition-colors">
             01 DAILY SHIELD
           </button>
-          <button id="nav-cleanser" onclick="navigate('cleanser')" class="h-full px-1 border-r border-hairline flex items-center justify-center text-center whitespace-nowrap hover:bg-linen transition-colors">
+          <button id="nav-cleanser" onmouseenter="prefetchProductMedia('cleanser')" ontouchstart="prefetchProductMedia('cleanser')" onclick="navigate('cleanser')" class="h-full px-1 border-r border-hairline flex items-center justify-center text-center whitespace-nowrap hover:bg-linen transition-colors">
             02 CLEANSER
           </button>
           <button id="nav-philosophy" onclick="navigate('philosophy')" class="h-full px-1 border-r border-ink flex items-center justify-center text-center whitespace-nowrap hover:bg-linen transition-colors">

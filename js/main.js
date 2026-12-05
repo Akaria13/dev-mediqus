@@ -294,6 +294,10 @@ function initStorefront() {
   applyRouteFromHash();
   updateBagBadge();
   if (!getConsent()) showCookieBanner();
+  if (typeof prefetchIdleMedia === 'function') {
+    if ('requestIdleCallback' in window) requestIdleCallback(prefetchIdleMedia, { timeout: 1500 });
+    else setTimeout(prefetchIdleMedia, 600);
+  }
 }
 
 if (document.readyState === 'loading') {

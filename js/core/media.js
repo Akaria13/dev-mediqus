@@ -1,12 +1,113 @@
 /* -----------------------------------------------------------------------
  * 4. REFINED APOTHECARY VISUALS (AUTO-SWAPS TO MEDIA URLS WHEN PROVIDED)
  * --------------------------------------------------------------------- */
-function renderMediaImage(url, alt, fallbackHTML, isHero = false) {
+const MEDIA_META = {
+  'images/web/daily-duo-hero.webp': {
+    width: 1440,
+    height: 804,
+    srcset: 'images/web/daily-duo-hero-720.webp 720w, images/web/daily-duo-hero.webp 1440w',
+    sizes: '(min-width: 1024px) 44vw, 100vw',
+    mobileSrc: 'images/web/daily-duo-hero-720.webp'
+  },
+  'images/mediqus-square-thumbnails/01-daily-shield-fig01-800x800.webp': { width: 800, height: 800 },
+  'images/mediqus-square-thumbnails/02-balancing-cleanser-fig01-800x800.webp': { width: 800, height: 800 },
+  'images/web/showcase-daily-shield.webp': {
+    width: 1200,
+    height: 896,
+    srcset: 'images/web/showcase-daily-shield-720.webp 720w, images/web/showcase-daily-shield.webp 1200w',
+    sizes: '(min-width: 768px) 46vw, 94vw',
+    mobileSrc: 'images/web/showcase-daily-shield-720.webp'
+  },
+  'images/web/showcase-balancing-cleanser.webp': {
+    width: 1200,
+    height: 896,
+    srcset: 'images/web/showcase-balancing-cleanser-720.webp 720w, images/web/showcase-balancing-cleanser.webp 1200w',
+    sizes: '(min-width: 768px) 46vw, 94vw',
+    mobileSrc: 'images/web/showcase-balancing-cleanser-720.webp'
+  },
+  'images/mediqus-square-thumbnails/01-daily-shield-bag-200x200.webp': { width: 200, height: 200 },
+  'images/mediqus-square-thumbnails/02-balancing-cleanser-bag-200x200.webp': { width: 200, height: 200 },
+  'images/web/daily-shield-vessel.webp': {
+    width: 1000,
+    height: 1241,
+    srcset: 'images/web/daily-shield-vessel-640.webp 640w, images/web/daily-shield-vessel.webp 1000w',
+    sizes: '(min-width: 1024px) 420px, 80vw',
+    mobileSrc: 'images/web/daily-shield-vessel-640.webp'
+  },
+  'images/web/balancing-cleanser-vessel.webp': {
+    width: 1000,
+    height: 1241,
+    srcset: 'images/web/balancing-cleanser-vessel-640.webp 640w, images/web/balancing-cleanser-vessel.webp 1000w',
+    sizes: '(min-width: 1024px) 420px, 80vw',
+    mobileSrc: 'images/web/balancing-cleanser-vessel-640.webp'
+  },
+  'images/web/daily-shield-texture.webp': {
+    width: 1120,
+    height: 836,
+    srcset: 'images/web/daily-shield-texture-640.webp 640w, images/web/daily-shield-texture.webp 1120w',
+    sizes: '(min-width: 1024px) 25vw, 92vw',
+    mobileSrc: 'images/web/daily-shield-texture-640.webp'
+  },
+  'images/web/daily-shield-skin.webp': {
+    width: 1120,
+    height: 836,
+    srcset: 'images/web/daily-shield-skin-640.webp 640w, images/web/daily-shield-skin.webp 1120w',
+    sizes: '(min-width: 1024px) 25vw, 92vw',
+    mobileSrc: 'images/web/daily-shield-skin-640.webp'
+  },
+  'images/web/balancing-cleanser-texture.webp': {
+    width: 1120,
+    height: 836,
+    srcset: 'images/web/balancing-cleanser-texture-640.webp 640w, images/web/balancing-cleanser-texture.webp 1120w',
+    sizes: '(min-width: 1024px) 25vw, 92vw',
+    mobileSrc: 'images/web/balancing-cleanser-texture-640.webp'
+  },
+  'images/web/balancing-cleanser-skin.webp': {
+    width: 1120,
+    height: 836,
+    srcset: 'images/web/balancing-cleanser-skin-640.webp 640w, images/web/balancing-cleanser-skin.webp 1120w',
+    sizes: '(min-width: 1024px) 25vw, 92vw',
+    mobileSrc: 'images/web/balancing-cleanser-skin-640.webp'
+  }
+};
+
+const _prefetchedMedia = new Set();
+
+function prefetchImageUrl(url) {
+  if (!url || typeof document === 'undefined') return;
+  const meta = MEDIA_META[url];
+  const target = (window.innerWidth < 768 && meta && meta.mobileSrc) ? meta.mobileSrc : url;
+  if (_prefetchedMedia.has(target)) return;
+  _prefetchedMedia.add(target);
+  const link = document.createElement('link');
+  link.rel = 'prefetch';
+  link.as = 'image';
+  link.href = target;
+  document.head.appendChild(link);
+}
+
+function prefetchProductMedia(productId) {
+  if (productId === 'sunscreen') {
+    [MEDIA.sunscreenVessel, MEDIA.sunscreenTexture, MEDIA.sunscreenSkin, MEDIA.cleanserBag].forEach(prefetchImageUrl);
+  } else if (productId === 'cleanser') {
+    [MEDIA.cleanserVessel, MEDIA.cleanserTexture, MEDIA.cleanserSkin, MEDIA.sunscreenBag].forEach(prefetchImageUrl);
+  }
+}
+
+function prefetchIdleMedia() {
+  [MEDIA.sunscreenShowcase, MEDIA.cleanserShowcase, MEDIA.sunscreenBag, MEDIA.cleanserBag].forEach(prefetchImageUrl);
+}
+
+function renderMediaImage(url, alt, fallbackHTML, isHero = false, eager = false) {
   if (url && url.trim()) {
-    const attrs = isHero
-      ? 'fetchpriority="high" class="w-full h-full object-cover"'
-      : 'loading="lazy" decoding="async" class="w-full h-full object-cover img-reveal" onload="this.classList.add(\'is-loaded\')"';
-    return `<img src="${esc(url.trim())}" alt="${esc(alt)}" ${attrs} />`;
+    const cleanUrl = url.trim();
+    const meta = MEDIA_META[cleanUrl] || {};
+    const dimAttrs = (meta.width && meta.height) ? `width="${meta.width}" height="${meta.height}"` : '';
+    const srcSetAttrs = meta.srcset ? `srcset="${esc(meta.srcset)}" sizes="${esc(meta.sizes || '100vw')}"` : '';
+    let loadAttrs = 'loading="lazy" decoding="async"';
+    if (isHero) loadAttrs = 'loading="eager" fetchpriority="high" decoding="sync"';
+    else if (eager) loadAttrs = 'loading="eager" decoding="async"';
+    return `<img src="${esc(cleanUrl)}" ${srcSetAttrs} ${dimAttrs} alt="${esc(alt)}" ${loadAttrs} class="w-full h-full object-cover" />`;
   }
   return fallbackHTML;
 }
@@ -134,7 +235,7 @@ function renderCleanserSVG(heightClass = 'h-72', isHero = false) {
   return renderMediaImage(MEDIA.cleanserVessel, 'MEDIQUS Balancing Cleanser 150 ml Pump Bottle', svg, isHero);
 }
 
-function renderTextureSwatchSVG(productId) {
+function renderTextureSwatchSVG(productId, eager = false) {
   if (productId === 'sunscreen') {
     const svg = `
       <svg viewBox="0 0 360 220" class="w-full max-w-sm mx-auto select-none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Daily Shield Fluid Serum-Emulsion Texture Swatch">
@@ -151,7 +252,7 @@ function renderTextureSwatchSVG(productId) {
         <text x="14" y="206" fill="#1B1A17" font-family="Space Mono, monospace" font-size="8.5" font-weight="500">45-SEC DRY-DOWN · BREATHABLE SATIN-MATTE</text>
       </svg>
     `;
-    return renderMediaImage(MEDIA.sunscreenTexture, 'Daily Shield fluid texture swatch', svg);
+    return renderMediaImage(MEDIA.sunscreenTexture, 'Daily Shield fluid texture swatch', svg, false, eager);
   }
   const svg = `
     <svg viewBox="0 0 360 220" class="w-full max-w-sm mx-auto select-none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Balancing Cleanser Clear Aqueous Gel Swatch">
@@ -170,10 +271,10 @@ function renderTextureSwatchSVG(productId) {
       <text x="14" y="206" fill="#1B1A17" font-family="Space Mono, monospace" font-size="8.5" font-weight="500">LOW-FRICTION MICRO-LATHER · ZERO TIGHTNESS</text>
     </svg>
   `;
-  return renderMediaImage(MEDIA.cleanserTexture, 'Balancing Cleanser aqueous gel texture swatch', svg);
+  return renderMediaImage(MEDIA.cleanserTexture, 'Balancing Cleanser aqueous gel texture swatch', svg, false, eager);
 }
 
-function renderSkinProofSVG(productId) {
+function renderSkinProofSVG(productId, eager = false) {
   if (productId === 'sunscreen') {
     const svg = `
       <svg viewBox="0 0 360 220" class="w-full max-w-sm mx-auto select-none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Fitzpatrick III to V Zero White Cast Dry-Down Proof">
@@ -201,7 +302,7 @@ function renderSkinProofSVG(productId) {
         <text x="14" y="206" fill="#1B1A17" font-family="Space Mono, monospace" font-size="8.5" font-weight="500">SHOPIFY PHOTO SLOT · SWAP WITH UNRETOUCHED SKIN SHOT</text>
       </svg>
     `;
-    return renderMediaImage(MEDIA.sunscreenSkin, 'Daily Shield zero white cast on Indian skin', svg);
+    return renderMediaImage(MEDIA.sunscreenSkin, 'Daily Shield zero white cast on Indian skin', svg, false, eager);
   }
   const svg = `
     <svg viewBox="0 0 360 220" class="w-full max-w-sm mx-auto select-none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="pH 5.5 Barrier Equilibrium Diagram">
@@ -224,7 +325,7 @@ function renderSkinProofSVG(productId) {
       <text x="14" y="206" fill="#1B1A17" font-family="Space Mono, monospace" font-size="8.5" font-weight="500">SHOPIFY PHOTO SLOT · SWAP WITH LATHER / SKIN SHOT</text>
     </svg>
   `;
-  return renderMediaImage(MEDIA.cleanserSkin, 'Balancing Cleanser pH 5.5 barrier comfort', svg);
+  return renderMediaImage(MEDIA.cleanserSkin, 'Balancing Cleanser pH 5.5 barrier comfort', svg, false, eager);
 }
 
 function renderDossierFrame(product) {
@@ -269,7 +370,7 @@ function getPDPFrames(product) {
       thumbLabel: '02 TEXTURE',
       caption: sc(product.textureCaption),
       bgClass: 'bg-linen',
-      content: renderTextureSwatchSVG(product.id)
+      content: renderTextureSwatchSVG(product.id, true)
     },
     {
       slot: 'fig-03',
@@ -277,7 +378,7 @@ function getPDPFrames(product) {
       thumbLabel: '03 SKIN PROOF',
       caption: sc(product.skinCaption),
       bgClass: 'bg-parchment',
-      content: renderSkinProofSVG(product.id)
+      content: renderSkinProofSVG(product.id, true)
     },
     {
       slot: 'fig-04',

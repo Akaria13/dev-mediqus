@@ -12,22 +12,22 @@ const SYNC_DELAY_MS = 240;
 const DUO_DISCOUNT = 199;
 const TWIN_SAVE = 150;
 
-/* Photo-Ready Media Config: Local compressed web assets (200x200 / 800x800 WebP + 1200–1440px JPEG).
+/* Photo-Ready Media Config: Responsive WebP assets + 200x200 / 800x800 square WebP thumbnails.
    Leave empty ('') to automatically render the refined apothecary SVG vessels & texture proofs. */
 const MEDIA = {
-  homeHeroDuo: 'images/web/daily-duo-hero.jpg',
+  homeHeroDuo: 'images/web/daily-duo-hero.webp',
   sunscreenHeroThumb: 'images/mediqus-square-thumbnails/01-daily-shield-fig01-800x800.webp',
   cleanserHeroThumb: 'images/mediqus-square-thumbnails/02-balancing-cleanser-fig01-800x800.webp',
-  sunscreenShowcase: 'images/web/showcase-daily-shield.jpg',
-  cleanserShowcase: 'images/web/showcase-balancing-cleanser.jpg',
+  sunscreenShowcase: 'images/web/showcase-daily-shield.webp',
+  cleanserShowcase: 'images/web/showcase-balancing-cleanser.webp',
   sunscreenBag: 'images/mediqus-square-thumbnails/01-daily-shield-bag-200x200.webp',
   cleanserBag: 'images/mediqus-square-thumbnails/02-balancing-cleanser-bag-200x200.webp',
-  sunscreenVessel: 'images/web/daily-shield-vessel.jpg',
-  sunscreenTexture: 'images/web/daily-shield-texture.jpg',
-  sunscreenSkin: 'images/web/daily-shield-skin.jpg',
-  cleanserVessel: 'images/web/balancing-cleanser-vessel.jpg',
-  cleanserTexture: 'images/web/balancing-cleanser-texture.jpg',
-  cleanserSkin: 'images/web/balancing-cleanser-skin.jpg'
+  sunscreenVessel: 'images/web/daily-shield-vessel.webp',
+  sunscreenTexture: 'images/web/daily-shield-texture.webp',
+  sunscreenSkin: 'images/web/daily-shield-skin.webp',
+  cleanserVessel: 'images/web/balancing-cleanser-vessel.webp',
+  cleanserTexture: 'images/web/balancing-cleanser-texture.webp',
+  cleanserSkin: 'images/web/balancing-cleanser-skin.webp'
 };
 
 const C = {
